@@ -23,9 +23,6 @@ const facts = (r: (typeof recipes)[number]) => ({
       {groups.filter((g) => g.items.length).map((g) => <a href={'#' + slug(g.type)} data-type={slug(g.type)}>{g.type} <span class="count">{g.items.length}</span></a>)}
     </nav>
   </Fragment>
-  <figure class="box" id="box" slot="box" aria-hidden="true" data-types={JSON.stringify(groups.map((g) => [g.type, slug(g.type), g.items.length]))}>
-    <div id="stage"></div><figcaption id="read">Pick a card</figcaption>
-  </figure>
 
   <div class="tools">
     <div class="views"><button type="button" id="v-gallery" aria-pressed="true">Gallery</button><button type="button" id="v-table" aria-pressed="false">Table</button></div>
@@ -74,22 +71,5 @@ const facts = (r: (typeof recipes)[number]) => ({
 
   <script>
     import '../scripts/gallery';
-  </script>
-  <script is:inline src={`${base}hairline-kernel.js`}></script>
-  <script is:inline define:vars={{ src: `${base}recipe-box.js` }}>
-    // The recipe box: hover a card to read it, click it to see that meal type.
-    window.hairline = (figure) => {
-      const $ = (id) => document.getElementById(id), stage = $('stage'), types = JSON.parse($('box').dataset.types);
-      HL.inject(document);
-      stage.setAttribute('data-hairline', figure.name);
-      const svg = HL.mk('svg', { viewBox: '0 0 400 320', 'aria-hidden': 'true' }, stage);
-      let picked;
-      figure.mount({ stage, svg, read: { set textContent(v) {
-        picked = types.find((t) => t[0].toLowerCase() === v);
-        $('read').textContent = picked ? `${picked[0]}, ${picked[2]} ${picked[2] === 1 ? 'recipe' : 'recipes'}` : 'Pick a card';
-      } } }, figure.range[1]);
-      $('box').onclick = () => { if (picked) location.hash = '#' + picked[1] === location.hash ? '' : picked[1]; };
-    };
-    const s = document.createElement('script'); s.src = src; document.body.append(s);
   </script>
 </Base>

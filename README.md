@@ -64,13 +64,8 @@ npm run dev
 | Colours, type, spacing | `src/styles/site.css` |
 | The gallery | `src/pages/index.astro`, `src/scripts/gallery.ts` |
 | A recipe page | `src/pages/[id].astro` |
-| The recipe box drawing | `public/recipe-box.js` |
 | Meal types | `src/lib/types.ts` and `.pages.yml` |
 
 ## Your own domain
 
 Add the domain under Settings > Pages, then set `SITE_URL` (for example `https://cookbook.example.com`) in an `env:` block on the `withastro/action` step in `.github/workflows/deploy.yml`.
-
-## Credits
-
-The recipe box is drawn with [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques (MIT).

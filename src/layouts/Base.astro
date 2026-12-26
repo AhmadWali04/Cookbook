@@ -5,6 +5,9 @@ import '@fontsource/hepta-slab/500.css';
 import '../styles/site.css';
 import { base } from '../lib/base';
 
+// The description under the title on the main page, and in the footer of every page.
+const about = 'Hey there, my name’s Ahmad. I’m a fatass wrestler that eats for a family of four on the weekends. I have a huge sweet tooth and love cooking for my friends & family. If you make any of my recipes please shoot me a message. Not all of the recipes are mine, where I learnt from others I leave citations to their page. Enjoy my cookbook :)';
+
 interface Props { title: string; description: string; image?: string; reading?: boolean }
 const { title, description, image, reading } = Astro.props;
 ---
@@ -23,14 +26,14 @@ const { title, description, image, reading } = Astro.props;
     <header class="cover"><div class="wrap">
       <div class="find">
         <a class="home" href={base}>{reading ? <b>Ahmad’s cookbook</b> : <h1>Ahmad’s cookbook</h1>}</a>
+        {!reading && <p class="about">{about}</p>}
         <slot name="find" />
       </div>
-      <slot name="box" />
     </div></header>
     <main class="wrap">
       <slot />
       <footer>
-        <p>Most of my recipes are either made with my mom, found online, or I freestyle. I’ll try leaving citations to people’s recipes I’ve used.</p>
+        <p>{about}</p>
         <p>If you see me post a recipe on my <a href="https://www.instagram.com/ahmadwali04/">Instagram</a>, assume it is (or will be) in this cookbook somewhere.</p>
       </footer>
     </main>

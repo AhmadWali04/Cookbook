@@ -1,20 +1,19 @@
 /* Hallmark · shape: app screen · genre: editorial · theme: brand · redesign: full
  * paper: #FFF7EE · accent: #36221A · display: Hepta Slab · body: Figtree
- * nav: a cover band holding the search and the meal types · signature: the recipe box, whose cards are the meal types · states: full, no match, empty type, form error
+ * nav: a cover band holding the search and the meal types · states: full, no match, empty type, form error
  * axes: light/slab/neutral · posture: committed · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, checked again at 390 and 1920 */
-/* Hallmark · waive 80 · the line figure was asked for, and it works as navigation */
-/* Line figure: Hairline by Lucas Marques, MIT. Screen passes: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. */
+/* Screen passes: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. */
 :root{
   color-scheme:light;
   --color-paper:#FFF7EE;--color-paper-2:#F5E9DC;--color-paper-3:#E8D8C9;--color-rule:#D3BEAE;--color-line:#B89D8B;
   --color-ink:#36221A;--color-ink-2:#5C4336;--color-muted:#7E6456;--color-cover:#36221A;--color-on-cover:#FFF7EE;--color-on-cover-2:#D3BEAE;
-  --color-accent:#36221A;--color-accent-2:#52372B;--color-accent-ink:#FFF7EE;--color-focus:#7E6456;--color-mark:#EBCFA6;--color-scrim:#36221AB3;--color-error:#9B2F1F;--color-edge:#B89D8B;--color-mid:#94796A;--color-lo:#654A3D;
+  --color-accent:#36221A;--color-accent-2:#52372B;--color-accent-ink:#FFF7EE;--color-focus:#7E6456;--color-mark:#EBCFA6;--color-scrim:#36221AB3;--color-error:#9B2F1F;
   --font-display:"Hepta Slab",Rockwell,ui-serif,serif;--font-body:"Figtree",ui-sans-serif,sans-serif;
   --text-sm:.875rem;--text-md:1rem;--text-lg:1.125rem;--text-xl:1.375rem;--text-2xl:2rem;--text-3xl:2.5rem;
   --space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;
   --radius-sm:4px;--radius-control:8px;--radius-card:12px;
-  --ease-out:cubic-bezier(.22,1,.36,1);--dur-micro:140ms;--dur-short:200ms;--dur-long:420ms;
+  --ease-out:cubic-bezier(.22,1,.36,1);--dur-micro:140ms;--dur-short:200ms;
   --container:1280px;--gutter:32px;--z-toast:500;
   /* paper grain, 8% at most: brown specks on the page, cream ones on the cover */
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .12 0 0 0 9 -4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='.08'/%3E%3C/svg%3E");
@@ -45,10 +44,12 @@ img{display:block;max-width:100%}
 /* The cover */
 .cover{background:var(--grain-light),var(--color-cover);color:var(--color-on-cover)}
 .cover :focus-visible{outline-color:var(--color-on-cover)}
-.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:var(--space-xl);align-items:center;padding-block:var(--space-md)}
+.cover .wrap{padding-block:var(--space-lg)}
+.reading .cover .wrap{padding-block:var(--space-md)}
 a.home{color:inherit;text-decoration:none}
 .home b,h1{font-family:var(--font-display);font-weight:500;font-size:var(--text-3xl);line-height:1.2}
 .find{display:grid;gap:var(--space-lg)}
+.about{margin-top:calc(var(--space-sm)*-1);color:var(--color-on-cover-2)}
 .search{position:relative;max-width:560px}
 .search input{width:100%;height:52px;border:1px solid var(--color-paper);border-radius:var(--radius-control);background:var(--color-paper);color:var(--color-ink);padding:0 48px;font-size:var(--text-lg)}
 .search input::placeholder{color:var(--color-muted);opacity:1}
@@ -61,12 +62,7 @@ a.home{color:inherit;text-decoration:none}
 .types .count{color:inherit}
 .types a:hover{color:var(--color-on-cover)}
 .types [aria-current]{color:var(--color-on-cover);text-decoration-color:var(--color-on-cover)}
-/* The recipe box: a card for each meal type */
-.box{margin:0;cursor:pointer}
-#stage{--hairline-plate:var(--color-cover);--hairline-hi:var(--color-on-cover);--hairline-edge:var(--color-edge);--hairline-mid:var(--color-mid);--hairline-lo:var(--color-lo);--hairline-stroke:1.1;margin-block:calc(var(--space-md)*-1) calc(var(--space-lg)*-1)}
-.box figcaption{text-align:center;color:var(--color-on-cover-2);font-variant-numeric:tabular-nums}
-.reading .box,.reading .find>:not(.home){display:none}
-.reading .cover .wrap{grid-template-columns:minmax(0,1fr)}
+.reading .find>:not(.home){display:none}
 .reading .home b{font-size:var(--text-xl)}
 
 /* Gallery */
@@ -136,11 +132,12 @@ li span{transition:color var(--dur-short) var(--ease-out)}
 a:not([class]){color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 footer p+p{margin-top:var(--space-xs)}
 footer{margin-top:var(--space-2xl);padding-block:var(--space-lg);border-top:1px solid var(--color-rule);font-size:var(--text-sm);color:var(--color-muted)}
-::view-transition-group(dish){animation-duration:var(--dur-long);animation-timing-function:var(--ease-out)}
+/* kept short: the new page cannot be used until this ends */
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:var(--dur-micro);animation-timing-function:var(--ease-out)}
 
-@media(max-width:60rem){:root{--gutter:24px;--text-3xl:2rem}.cover .wrap{grid-template-columns:minmax(0,1fr) 260px;gap:var(--space-lg)}.types{flex-wrap:wrap;gap:0 var(--space-lg)}.cols{gap:var(--space-xl)}}
+@media(max-width:60rem){:root{--gutter:24px;--text-3xl:2rem}.types{flex-wrap:wrap;gap:0 var(--space-lg)}.cols{gap:var(--space-xl)}}
 @media(max-width:39rem){:root{--gutter:16px;--text-3xl:2rem}
-  .cover .wrap{grid-template-columns:minmax(0,1fr);padding-block:var(--space-lg) var(--space-xs)}.box{display:none}
+  .cover .wrap{padding-block:var(--space-lg) var(--space-xs)}
   .find{gap:var(--space-md)}.types{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scrollbar-width:none}
   .cols{grid-template-columns:minmax(0,1fr)}td:last-child,th:last-child{display:none}
   .btn,.views button,#sort{min-height:44px}#sort{flex:1}.reading .cover .wrap{padding-block:var(--space-md)}}
