@@ -3,6 +3,10 @@ title: "Bolinhos de Chuvas"
 type: Dessert
 photo: /photos/bolinhos-de-chuvas.jpg
 added: "2026-09-26T22:57:30-04:00"
+prep: 10
+cook: 20
+inactive: 0
+difficulty: 2
 ---
 
 ## Ingredients

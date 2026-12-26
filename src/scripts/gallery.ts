@@ -1,8 +1,10 @@
-// Search, meal types, sorting and the table view. Every recipe is already in the page; this only shows, hides and orders.
+// Search, meal types, filters, sorting and the table view. Every recipe is already in the page; this only shows, hides and orders.
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const items = [...document.querySelectorAll<HTMLElement>('.item')].map((el) => ({
   el, type: el.dataset.type!, name: el.dataset.name!, added: Number(el.dataset.added),
   ing: JSON.parse(el.dataset.ing!) as string[], card: el.classList.contains('card'),
+  // a recipe that has no times or stars yet is NaN here, which matches no filter
+  prep: Number(el.dataset.prep), total: Number(el.dataset.total), difficulty: Number(el.dataset.difficulty),
 }));
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const search = $<HTMLInputElement>('q'), sort = $<HTMLSelectElement>('sort');
@@ -14,7 +16,23 @@ let view = store.get('view') === 'table' ? 'table' : 'gallery', telling = 0;
 sort.value = store.get('sort') ?? 'new';
 if (!sort.value) sort.value = 'new';
 
+// The filters last until the tab is closed, so they are still set when you come back from a recipe.
+const filters = { prep: $<HTMLSelectElement>('f-prep'), total: $<HTMLSelectElement>('f-total'), difficulty: $<HTMLSelectElement>('f-difficulty') };
+const keep = () => { try { sessionStorage.setItem('filters', JSON.stringify(Object.values(filters).map((f) => f.value))); } catch { /* private window */ } };
+try { (JSON.parse(sessionStorage.getItem('filters') ?? '[]') as string[]).forEach((v, i) => { Object.values(filters)[i].value = v; }); } catch { /* private window */ }
+const fits = (it: Item) =>
+  (!filters.prep.value || it.prep <= Number(filters.prep.value)) &&
+  (!filters.total.value || it.total <= Number(filters.total.value)) &&
+  (!filters.difficulty.value || it.difficulty <= Number(filters.difficulty.value));
+function clearAll() {
+  search.value = '';
+  for (const f of Object.values(filters)) f.value = '';
+  keep();
+  update();
+}
+
 function update() {
+  const filtered = Object.values(filters).some((f) => f.value);
   const type = decodeURIComponent(location.hash.slice(1));
   const words = plain(search.value).split(/\s+/).filter(Boolean);
   const counts: Record<string, number> = {};
@@ -22,7 +40,7 @@ function update() {
   for (const it of items) {
     const name = plain(it.name + ' ' + it.type);
     const missing = words.filter((w) => !name.includes(w));
-    const found = missing.every((w) => it.ing.some((i) => plain(i).includes(w)));
+    const found = fits(it) && missing.every((w) => it.ing.some((i) => plain(i).includes(w)));
     if (it.card && found) { counts[it.type] = (counts[it.type] ?? 0) + 1; counts[''] = (counts[''] ?? 0) + 1; }
     const show = found && (!type || it.type === type);
     it.el.hidden = !show;
@@ -43,20 +61,22 @@ function update() {
     const n = type && type !== g.dataset.group ? 0 : counts[g.dataset.group!] ?? 0;
     g.hidden = !n;
     g.querySelector('.count')!.textContent = String(n);
-    if (words.length || type) g.open = true;
+    if (words.length || type || filtered) g.open = true;
   });
   $('gallery').hidden = view !== 'gallery' || !shown;
   $('table').hidden = view !== 'table' || !shown;
   for (const v of ['gallery', 'table']) $('v-' + v).setAttribute('aria-pressed', String(v === view));
   $('clear').hidden = !search.value;
+  $('f-clear').hidden = !filtered;
+  for (const f of Object.values(filters)) f.classList.toggle('on', !!f.value);
   $('none').hidden = !!shown;
   if (!shown) {
-    $('none').querySelector('h2')!.textContent = words.length ? `No recipe matches “${search.value.trim()}”` : 'Nothing here yet';
-    $('none').querySelector('p')!.textContent = words.length ? 'Try one ingredient, like garlic, or look in every meal type.' : 'This meal type has no recipes so far.';
-    $('reset').textContent = words.length ? 'Clear search' : 'Show all recipes';
+    $('none').querySelector('h2')!.textContent = filtered ? 'No recipe matches these filters' : words.length ? `No recipe matches “${search.value.trim()}”` : 'Nothing here yet';
+    $('none').querySelector('p')!.textContent = filtered ? 'Try a longer time or a higher difficulty, or look in every meal type.' : words.length ? 'Try one ingredient, like garlic, or look in every meal type.' : 'This meal type has no recipes so far.';
+    $('reset').textContent = filtered ? 'Clear search and filters' : words.length ? 'Clear search' : 'Show all recipes';
   }
   clearTimeout(telling);
-  telling = window.setTimeout(() => { $('told').textContent = words.length ? `${shown} ${shown === 1 ? 'recipe' : 'recipes'} found` : ''; }, 250);
+  telling = window.setTimeout(() => { $('told').textContent = words.length || filtered ? `${shown} ${shown === 1 ? 'recipe' : 'recipes'} found` : ''; }, 250);
 }
 
 function order() {
@@ -67,7 +87,9 @@ type Item = (typeof items)[number];
 
 search.addEventListener('input', update);
 $('clear').addEventListener('click', () => { search.value = ''; update(); search.focus(); });
-$('reset').addEventListener('click', () => { if (search.value) { search.value = ''; update(); } else location.hash = ''; });
+$('reset').addEventListener('click', () => { if (search.value || Object.values(filters).some((f) => f.value)) clearAll(); else location.hash = ''; });
+$('f-clear').addEventListener('click', () => { for (const f of Object.values(filters)) f.value = ''; keep(); update(); filters.prep.focus(); });
+for (const f of Object.values(filters)) f.addEventListener('change', () => { keep(); update(); });
 sort.addEventListener('change', () => { store.set('sort', sort.value); order(); });
 for (const v of ['gallery', 'table']) $('v-' + v).addEventListener('click', () => { view = v; store.set('view', v); update(); });
 addEventListener('hashchange', update);

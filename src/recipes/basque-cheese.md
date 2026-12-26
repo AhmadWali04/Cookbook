@@ -3,6 +3,10 @@ title: "Basque Cheese"
 type: Dessert
 photo: /photos/basque-cheese.jpg
 added: "2026-09-26T22:55:26-04:00"
+prep: 15
+cook: 65
+inactive: 180
+difficulty: 2
 ---
 
 ## Ingredients

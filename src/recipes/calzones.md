@@ -3,6 +3,10 @@ title: "Calzones"
 type: Dinner
 photo: /photos/calzones.jpg
 added: "2026-09-26T22:53:18-04:00"
+prep: 30
+cook: 20
+inactive: 70
+difficulty: 3
 ---
 
 ## Ingredients

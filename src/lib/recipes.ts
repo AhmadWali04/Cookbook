@@ -35,10 +35,16 @@ export const isIngredients = is(/^ingredients$/i);
 export const isSteps = is(/^(steps|method|directions|instructions)$/i);
 
 /** The ingredients as plain lines, for search and for the index card shown when there is no photo. */
-export const ingredients = (r: Recipe) =>
-  (sections(r).find(isIngredients)?.tokens ?? [])
+export const ingredients = (r: Recipe) => lines(r, isIngredients);
+export const steps = (r: Recipe) => lines(r, isSteps);
+
+const lines = (r: Recipe, which: typeof isSteps) =>
+  (sections(r).find(which)?.tokens ?? [])
     .filter((t): t is Tokens.List => t.type === 'list')
     .flatMap((l) => l.items.map((i) => i.text.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '')));
+
+/** Minutes as words: 90 is 1 hr 30 min. */
+export const time = (m: number) => [m >= 60 && `${Math.floor(m / 60)} hr`, (m % 60 || !m) && `${m % 60} min`].filter(Boolean).join(' ');
 
 export const html = (tokens: Token[]) => marked.parser(tokens as Token[]);
 

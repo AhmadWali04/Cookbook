@@ -3,6 +3,10 @@ title: "Churro Balls"
 type: Dessert
 photo: /photos/churro-balls.jpg
 added: "2026-09-26T22:30:52-04:00"
+prep: 15
+cook: 25
+inactive: 120
+difficulty: 3
 ---
 
 ## Ingredients

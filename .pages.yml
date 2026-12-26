@@ -35,6 +35,22 @@ content:
           time: true
           timezone: America/Toronto
           format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: prep
+        label: Prep time (minutes)
+        type: number
+      - name: cook
+        label: Cook time (minutes)
+        type: number
+      - name: inactive
+        label: Inactive time (minutes)
+        type: number
+        description: Chilling, resting, marinating or rising.
+      - name: difficulty
+        label: Difficulty (1 to 5)
+        type: number
+        options:
+          min: 1
+          max: 5
       - name: body
         label: Recipe
         type: rich-text

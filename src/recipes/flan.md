@@ -3,6 +3,10 @@ title: "Flan"
 type: Dessert
 photo: /photos/flan.jpg
 added: "2026-09-26T22:54:51-04:00"
+prep: 15
+cook: 65
+inactive: 240
+difficulty: 3
 ---
 
 ## Ingredients

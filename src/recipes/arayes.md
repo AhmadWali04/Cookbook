@@ -3,6 +3,10 @@ title: "Arayes"
 type: Dinner
 photo: /photos/arayes.jpg
 added: "2026-09-26T22:53:42-04:00"
+prep: 15
+cook: 15
+inactive: 0
+difficulty: 2
 ---
 
 ## Ingredients

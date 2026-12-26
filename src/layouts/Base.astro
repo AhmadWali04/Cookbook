@@ -3,10 +3,12 @@ import '@fontsource/figtree/400.css';
 import '@fontsource/figtree/500.css';
 import '@fontsource/hepta-slab/500.css';
 import '../styles/site.css';
+import JollyRoger from '../components/JollyRoger.astro';
 import { base } from '../lib/base';
 
-// The description under the title on the main page, and in the footer of every page.
-const about = 'Hey there, my name’s Ahmad. I’m a fatass wrestler that eats for a family of four on the weekends. I have a huge sweet tooth and love cooking for my friends & family. If you make any of my recipes please shoot me a message. Not all of the recipes are mine, where I learnt from others I leave citations to their page. Enjoy my cookbook :)';
+// The description under the title on the main page.
+const about = 'Hey there, my name’s Ahmad 😁 I’m a wrestler/grappler who eats for a family of 4 on the weekends. If you make any of my recipes please shoot me a message I’d love to see :)';
+const about2 = 'Not all of the recipes are mine, most of which I’ve learnt from my mom. Where I have learnt from content creators, I leave citations to their page. Enjoy my cookbook :)';
 
 interface Props { title: string; description: string; image?: string; reading?: boolean }
 const { title, description, image, reading } = Astro.props;
@@ -21,21 +23,20 @@ const { title, description, image, reading } = Astro.props;
     <meta property="og:title" content={title} />
     {image && Astro.site && <meta property="og:image" content={new URL(image, Astro.site).href} />}
     <link rel="icon" href={`${base}favicon.svg`} />
+    <slot name="head" />
   </head>
   <body class:list={{ reading }}>
     <header class="cover"><div class="wrap">
       <div class="find">
-        <a class="home" href={base}>{reading ? <b>Ahmad’s cookbook</b> : <h1>Ahmad’s cookbook</h1>}</a>
+        <a class="home" href={base}>{reading ? <b>Ahmad’s Cookbook</b> : <h1>Ahmad’s Cookbook</h1>}<JollyRoger /></a>
         {!reading && <p class="about">{about}</p>}
+        {!reading && <p class="about">{about2}</p>}
         <slot name="find" />
       </div>
+      {!reading && <JollyRoger />}
     </div></header>
     <main class="wrap">
       <slot />
-      <footer>
-        <p>{about}</p>
-        <p>If you see me post a recipe on my <a href="https://www.instagram.com/ahmadwali04/">Instagram</a>, assume it is (or will be) in this cookbook somewhere.</p>
-      </footer>
     </main>
   </body>
 </html>

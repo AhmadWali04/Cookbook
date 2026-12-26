@@ -3,6 +3,10 @@ title: "Birria Soup Dumplings"
 type: Dinner
 photo: /photos/birria-soup-dumplings.jpg
 added: "2026-07-16T21:06:32-04:00"
+prep: 90
+cook: 375
+inactive: 250
+difficulty: 5
 ---
 
 ## Ingredients

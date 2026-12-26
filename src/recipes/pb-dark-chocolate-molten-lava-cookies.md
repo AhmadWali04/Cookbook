@@ -3,6 +3,10 @@ title: "PB & Dark Chocolate Molten Lava Cookies"
 type: Dessert
 photo: /photos/pb-dark-chocolate-molten-lava-cookies.jpg
 added: "2026-06-05T22:08:27-04:00"
+prep: 25
+cook: 15
+inactive: 90
+difficulty: 2
 ---
 
 ## Ingredients

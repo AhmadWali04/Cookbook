@@ -3,6 +3,10 @@ title: "Strawberry Cheesecake Danishes"
 type: Dessert
 photo: /photos/strawberry-cheesecake-danishes.jpg
 added: "2026-09-26T22:36:49-04:00"
+prep: 20
+cook: 20
+inactive: 0
+difficulty: 2
 ---
 
 ## Ingredients

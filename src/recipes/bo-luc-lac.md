@@ -3,6 +3,10 @@ title: "Bo Luc Lac"
 type: Dinner
 photo: /photos/bo-luc-lac.jpg
 added: "2026-09-26T22:52:00-04:00"
+prep: 20
+cook: 10
+inactive: 30
+difficulty: 2
 ---
 
 ## Ingredients

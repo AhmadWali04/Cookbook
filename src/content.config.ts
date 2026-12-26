@@ -10,6 +10,10 @@ const recipes = defineCollection({
     type: z.enum(TYPES),
     photo: z.string().nullish(), // a file in src/photos, written as /photos/name.jpg
     added: z.coerce.date(),
+    prep: z.number().nullish(), // these three are minutes
+    cook: z.number().nullish(),
+    inactive: z.number().nullish(), // chilling, resting, marinating, rising
+    difficulty: z.number().int().min(1).max(5).nullish(),
   }),
 });
 

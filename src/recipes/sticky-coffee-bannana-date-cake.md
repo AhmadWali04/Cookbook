@@ -3,6 +3,10 @@ title: "Sticky Coffee Bannana-Date Cake"
 type: Dessert
 photo: /photos/sticky-coffee-bannana-date-cake.jpg
 added: "2026-09-26T22:36:04-04:00"
+prep: 20
+cook: 35
+inactive: 15
+difficulty: 2
 ---
 
 ## Ingredients

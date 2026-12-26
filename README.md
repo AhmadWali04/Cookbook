@@ -31,6 +31,10 @@ title: "My dish"
 type: Dinner
 photo: /photos/my-dish.jpg
 added: "2026-12-26T18:00:00-05:00"
+prep: 15
+cook: 30
+inactive: 0
+difficulty: 2
 ---
 
 ## Ingredients
@@ -50,7 +54,18 @@ added: "2026-12-26T18:00:00-05:00"
 
 - `type` is one of Dessert, Dinner, Sauce, Breakfast, Sides or Meal Prep.
 - `photo` is optional. Without one, the card shows the ingredients. Use JPG, PNG or WebP (not HEIC).
+- `prep`, `cook` and `inactive` are minutes, and `difficulty` is 1 to 5 stars. All are optional.
 - The file name is the web address. Link to another recipe with `[Birria Tacos](../birria-tacos/)`.
+
+## Macros
+
+The Macros button on a recipe shows numbers from the [USDA FoodData Central](https://fdc.nal.usda.gov) API. To add or change a recipe's, edit its servings and ingredient weights (in grams) in `src/data/macro-inputs.json`, then run:
+
+```sh
+npm run macros
+```
+
+A new ingredient also needs its USDA food number in the `foods` list at the top of that file. A recipe that is not in the file has no button.
 
 ## Work on it
 

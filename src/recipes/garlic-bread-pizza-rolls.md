@@ -3,6 +3,10 @@ title: "Garlic Bread Pizza Rolls"
 type: Sides
 photo: /photos/garlic-bread-pizza-rolls.jpg
 added: "2026-09-26T22:50:40-04:00"
+prep: 15
+cook: 18
+inactive: 0
+difficulty: 2
 ---
 
 ## Ingredients

@@ -3,6 +3,10 @@ title: "Reeses Dark Chocolate Brownies"
 type: Dessert
 photo: /photos/reeses-dark-chocolate-brownies.jpg
 added: "2026-09-26T22:59:36-04:00"
+prep: 15
+cook: 30
+inactive: 60
+difficulty: 1
 ---
 
 ## Ingredients

@@ -3,6 +3,10 @@ title: "Jerk Chicken Garlic Bread w/ Cheese Dip"
 type: Sides
 photo: /photos/jerk-chicken-garlic-bread-w-cheese-dip.jpg
 added: "2026-09-26T22:35:32-04:00"
+prep: 20
+cook: 30
+inactive: 30
+difficulty: 2
 ---
 
 ## Ingredients

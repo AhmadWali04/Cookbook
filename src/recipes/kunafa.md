@@ -3,6 +3,10 @@ title: "Kunafa"
 type: Dessert
 photo: /photos/kunafa.jpg
 added: "2026-09-26T22:54:16-04:00"
+prep: 20
+cook: 55
+inactive: 10
+difficulty: 3
 ---
 
 ## Ingredients

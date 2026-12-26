@@ -3,6 +3,10 @@ title: "Burnt Coconut Lemon Pie"
 type: Dessert
 photo: /photos/burnt-coconut-lemon-pie.jpg
 added: "2026-06-05T22:18:59-04:00"
+prep: 10
+cook: 40
+inactive: 0
+difficulty: 1
 ---
 
 ## Ingredients

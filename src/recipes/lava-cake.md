@@ -3,6 +3,10 @@ title: "Lava cake"
 type: Dessert
 photo: /photos/lava-cake.jpg
 added: "2026-06-05T22:31:27-04:00"
+prep: 15
+cook: 10
+inactive: 0
+difficulty: 1
 ---
 
 ## Ingredients

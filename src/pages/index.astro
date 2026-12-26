@@ -3,12 +3,14 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { base } from '../lib/base';
 import { TYPES, slug } from '../lib/types';
-import { all, ingredients, photoOf } from '../lib/recipes';
+import { all, ingredients, photoOf, time } from '../lib/recipes';
 
-const recipes = (await all()).map((r) => ({ id: r.id, ...r.data, ing: ingredients(r), pic: photoOf(r) }));
+const recipes = (await all()).map((r) => ({ id: r.id, ...r.data, ing: ingredients(r), pic: photoOf(r),
+  total: r.data.prep == null && r.data.cook == null ? undefined : (r.data.prep ?? 0) + (r.data.cook ?? 0) + (r.data.inactive ?? 0) }));
 const groups = TYPES.map((type) => ({ type, items: recipes.filter((r) => r.type === type) }));
 const facts = (r: (typeof recipes)[number]) => ({
   'data-id': r.id, 'data-type': slug(r.type), 'data-name': r.title, 'data-ing': JSON.stringify(r.ing), 'data-added': +r.added,
+  'data-prep': r.prep, 'data-total': r.total, 'data-difficulty': r.difficulty,
 });
 ---
 <Base title="Ahmad’s cookbook" description="Ahmad’s recipes, searchable by dish or ingredient and sorted by meal type.">
@@ -27,6 +29,10 @@ const facts = (r: (typeof recipes)[number]) => ({
   <div class="tools">
     <div class="views"><button type="button" id="v-gallery" aria-pressed="true">Gallery</button><button type="button" id="v-table" aria-pressed="false">Table</button></div>
     <select id="sort" name="sort" aria-label="Sort recipes"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A to Z</option></select>
+    <select id="f-prep" name="prep" class="filter" aria-label="Filter by prep time"><option value="">Any prep time</option><option value="15">Prep 15 min or less</option><option value="30">Prep 30 min or less</option><option value="45">Prep 45 min or less</option></select>
+    <select id="f-total" name="total" class="filter" aria-label="Filter by total time"><option value="">Any total time</option><option value="30">Total 30 min or less</option><option value="60">Total 1 hr or less</option><option value="120">Total 2 hr or less</option><option value="240">Total 4 hr or less</option></select>
+    <select id="f-difficulty" name="difficulty" class="filter" aria-label="Filter by difficulty"><option value="">Any difficulty</option>{[1, 2, 3, 4, 5].map((n) => <option value={n} aria-label={n > 1 ? `${n} stars or less` : '1 star'}>{'★'.repeat(n) + (n > 1 ? ' or less' : '')}</option>)}</select>
+    <button type="button" class="btn" id="f-clear" hidden>Clear filters</button>
   </div>
   <p class="quiet" role="status" id="told"></p>
 
@@ -38,13 +44,17 @@ const facts = (r: (typeof recipes)[number]) => ({
           <h2>{g.type}</h2><span class="count">{g.items.length}</span>
         </summary>
         <div class="grid">
-          {g.items.map((r) => (
-            <a class="card item" href={`${base}${r.id}/`} {...facts(r)}>
+          {g.items.map((r, i) => (
+            <a class={`card item shade-${i % 6}`} href={`${base}${r.id}/`} {...facts(r)}>
               {r.pic
                 ? <span class="pic"><Image src={r.pic} alt="" widths={[320, 640, 900]} sizes="(max-width: 560px) 92vw, 300px" quality={78} /></span>
                 : <span class="pic index">{r.ing.slice(0, 4).map((i) => <span>{i}</span>)}</span>}
               <span class="name">{r.title}</span>
               <span class="hit" hidden></span>
+              {(r.total != null || r.difficulty) && <span class="meta">
+                {r.total != null && <span>{time(r.total)} total</span>}
+                {r.difficulty && <span class="stars" role="img" aria-label={`Difficulty ${r.difficulty} out of 5 stars`}>{'★'.repeat(r.difficulty)}<span>{'★'.repeat(5 - r.difficulty)}</span></span>}
+              </span>}
             </a>
           ))}
         </div>
@@ -53,7 +63,7 @@ const facts = (r: (typeof recipes)[number]) => ({
   </div>
 
   <table id="table" hidden>
-    <thead><tr><th>Recipe</th><th>Meal type</th><th>Main ingredients</th></tr></thead>
+    <thead><tr><th>Recipe</th><th>Meal type</th><th>Difficulty</th><th>Prep time</th></tr></thead>
     <tbody>
       {recipes.map((r) => (
         <tr class="item" {...facts(r)}>
@@ -61,7 +71,8 @@ const facts = (r: (typeof recipes)[number]) => ({
             <span class="pic">{r.pic ? <Image src={r.pic} alt="" width={160} quality={70} /> : r.title[0]}</span>
             <span>{r.title}</span></a></td>
           <td>{r.type}</td>
-          <td>{r.ing.slice(0, 3).join(', ')}</td>
+          <td>{r.difficulty ? <span class="stars" role="img" aria-label={`${r.difficulty} out of 5 stars`}>{'★'.repeat(r.difficulty)}<span>{'★'.repeat(5 - r.difficulty)}</span></span> : '–'}</td>
+          <td>{r.prep != null ? time(r.prep) : '–'}</td>
         </tr>
       ))}
     </tbody>

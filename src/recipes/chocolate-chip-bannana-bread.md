@@ -3,6 +3,10 @@ title: "Chocolate Chip Bannana Bread"
 type: Dessert
 photo: /photos/chocolate-chip-bannana-bread.jpg
 added: "2026-09-26T22:51:27-04:00"
+prep: 15
+cook: 60
+inactive: 60
+difficulty: 1
 ---
 
 ## Ingredients

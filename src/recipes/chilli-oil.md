@@ -2,6 +2,10 @@
 title: "Chilli Oil"
 type: Sauce
 added: "2026-07-16T20:39:16-04:00"
+prep: 5
+cook: 7
+inactive: 5
+difficulty: 1
 ---
 
 ## Ingredients

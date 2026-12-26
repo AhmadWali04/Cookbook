@@ -3,6 +3,10 @@ title: "Nutella Brownies"
 type: Dessert
 photo: /photos/nutella-brownies.jpg
 added: "2026-09-26T22:52:34-04:00"
+prep: 10
+cook: 30
+inactive: 60
+difficulty: 1
 ---
 
 ## Ingredients

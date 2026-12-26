@@ -3,6 +3,10 @@ title: "Strawberry Chocolate layered Crepe Cake"
 type: Dessert
 photo: /photos/strawberry-chocolate-layered-crepe-cake.jpg
 added: "2026-09-26T22:58:01-04:00"
+prep: 30
+cook: 35
+inactive: 90
+difficulty: 4
 ---
 
 ## Ingredients

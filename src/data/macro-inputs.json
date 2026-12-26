@@ -1,0 +1,919 @@
+{
+  "foods": {
+    "beef85": 171796,
+    "short_ribs": 170826,
+    "chuck": 171206,
+    "ribeye": 172156,
+    "goat": 175303,
+    "lamb": 172517,
+    "chicken_thigh": 173627,
+    "chicken_breast": 171077,
+    "shrimp": 174210,
+    "pepperoni": 174575,
+    "feta": 173420,
+    "mozzarella": 171244,
+    "cream_cheese": 173418,
+    "ricotta": 170851,
+    "parmesan": 171247,
+    "cheddar": 173414,
+    "jack": 170844,
+    "provolone": 170850,
+    "cotija": 170898,
+    "milk": 171265,
+    "buttermilk": 170874,
+    "cream": 170859,
+    "sour_cream": 171257,
+    "condensed_milk": 171275,
+    "evaporated_milk": 171276,
+    "yogurt": 171284,
+    "greek_yogurt": 170894,
+    "butter": 173430,
+    "salted_butter": 173410,
+    "egg": 171287,
+    "egg_white": 172183,
+    "egg_yolk": 172184,
+    "flour": 168894,
+    "bread_flour": 168896,
+    "cornstarch": 169698,
+    "baking_powder": 172803,
+    "baking_soda": 175040,
+    "yeast": 175043,
+    "gelatin": 169599,
+    "sugar": 169655,
+    "brown_sugar": 168833,
+    "powdered_sugar": 169656,
+    "honey": 169640,
+    "molasses": 168820,
+    "jam": 169641,
+    "oil": 171411,
+    "olive_oil": 171413,
+    "mayo": 171009,
+    "pita": 174915,
+    "french_bread": 172675,
+    "slider_buns": 172796,
+    "rolls": 172795,
+    "corn_tortilla": 175036,
+    "wrappers": 172802,
+    "phyllo": 172791,
+    "puff_pastry": 172790,
+    "pie_shell": 175024,
+    "ladyfingers": 174959,
+    "pasta": 169736,
+    "rice_noodles": 169742,
+    "rice": 168877,
+    "onion": 170000,
+    "green_onion": 170005,
+    "dried_onion": 170002,
+    "garlic": 169230,
+    "ginger": 169231,
+    "red_pepper": 170108,
+    "green_pepper": 170427,
+    "jalapeno": 168576,
+    "carrot": 170393,
+    "potato": 170026,
+    "fries": 170436,
+    "cabbage": 169975,
+    "watercress": 170068,
+    "cucumber": 168409,
+    "bean_sprouts": 169957,
+    "peas": 170016,
+    "tomato": 170457,
+    "tomato_paste": 170459,
+    "marinara": 171192,
+    "pickles": 168558,
+    "parsley": 170416,
+    "cilantro": 169997,
+    "lemon_juice": 167747,
+    "lime_juice": 168156,
+    "strawberries": 167762,
+    "blueberries": 171711,
+    "raspberries": 167755,
+    "banana": 173944,
+    "peach": 169928,
+    "mango": 169910,
+    "dates": 171726,
+    "tamarind": 167763,
+    "pineapple": 167767,
+    "stock": 171538,
+    "chicken_stock": 174536,
+    "bouillon": 171563,
+    "soy_sauce": 174277,
+    "oyster_sauce": 174529,
+    "fish_sauce": 174531,
+    "worcestershire": 171610,
+    "hot_sauce": 174527,
+    "vinegar": 172237,
+    "marsala": 173176,
+    "almonds": 170568,
+    "pecans": 170182,
+    "pistachios": 170184,
+    "peanuts": 173806,
+    "coconut": 170577,
+    "cocoa": 169593,
+    "dark_chocolate": 170272,
+    "chocolate_chips": 167976,
+    "nutella": 168000,
+    "reeses": 168763,
+    "oreos": 172718,
+    "marshmallows": 167995,
+    "graham_crackers": 174957,
+    "spices": 171329,
+    "salt": 173468,
+    "vanilla": 173471
+  },
+  "recipes": {
+    "arayes": {
+      "servings": 4,
+      "grams": 140,
+      "serving": "about 2 pieces",
+      "ingredients": {
+        "beef85": 454,
+        "feta": 38,
+        "parsley": 4,
+        "cilantro": 4,
+        "spices": 10,
+        "salt": 6,
+        "pita": 150,
+        "oil": 20
+      }
+    },
+    "basque-cheese": {
+      "servings": 12,
+      "grams": 162,
+      "serving": "1 slice",
+      "ingredients": {
+        "cream_cheese": 900,
+        "sugar": 350,
+        "egg": 308,
+        "cream": 500,
+        "flour": 32,
+        "vanilla": 8
+      }
+    },
+    "birria-soup-dumplings": {
+      "servings": 5,
+      "grams": 265,
+      "serving": "8 dumplings",
+      "note": "Assumes a third of the birria recipe and about 40 wrappers.",
+      "ingredients": {
+        "short_ribs": 400,
+        "chuck": 333,
+        "onion": 37,
+        "tomato": 41,
+        "olive_oil": 9,
+        "spices": 10,
+        "garlic": 8,
+        "lime_juice": 20,
+        "tomato_paste": 23,
+        "brown_sugar": 9,
+        "stock": 333,
+        "salt": 4,
+        "gelatin": 7,
+        "wrappers": 400
+      }
+    },
+    "birria-tacos": {
+      "servings": 12,
+      "grams": 365,
+      "serving": "3 tacos with consommé",
+      "note": "Assumes 36 tacos, and 2 kg of bone-in meat giving about 1.2 kg off the bone.",
+      "ingredients": {
+        "short_ribs": 1200,
+        "chuck": 1000,
+        "olive_oil": 27,
+        "onion": 220,
+        "tomato": 124,
+        "green_pepper": 30,
+        "garlic": 24,
+        "spices": 30,
+        "salt": 12,
+        "lime_juice": 60,
+        "tomato_paste": 70,
+        "brown_sugar": 27,
+        "stock": 1000,
+        "corn_tortilla": 900,
+        "mozzarella": 720,
+        "cilantro": 30
+      }
+    },
+    "bo-luc-lac": {
+      "servings": 3,
+      "grams": 320,
+      "serving": "1 plate",
+      "note": "Does not count the steamed rice.",
+      "ingredients": {
+        "ribeye": 454,
+        "garlic": 9,
+        "oyster_sauce": 18,
+        "soy_sauce": 22,
+        "fish_sauce": 18,
+        "brown_sugar": 13,
+        "cornstarch": 3,
+        "oil": 27,
+        "onion": 55,
+        "butter": 14,
+        "watercress": 100,
+        "tomato": 150,
+        "cucumber": 150,
+        "lime_juice": 60,
+        "salt": 6
+      }
+    },
+    "bolinhos-de-chuvas": {
+      "servings": 8,
+      "grams": 70,
+      "serving": "3 pieces",
+      "ingredients": {
+        "egg": 50,
+        "butter": 14,
+        "sugar": 117,
+        "salt": 3,
+        "baking_powder": 9,
+        "flour": 250,
+        "milk": 122,
+        "vanilla": 4,
+        "oil": 45,
+        "spices": 3
+      }
+    },
+    "burnt-coconut-lemon-pie": {
+      "servings": 8,
+      "grams": 112,
+      "serving": "1 slice",
+      "note": "Assumes a 200 g pack of coconut.",
+      "ingredients": {
+        "egg": 150,
+        "butter": 76,
+        "coconut": 200,
+        "vanilla": 4,
+        "lemon_juice": 61,
+        "sugar": 267,
+        "pie_shell": 200
+      }
+    },
+    "calzones": {
+      "servings": 5,
+      "grams": 320,
+      "serving": "1 calzone",
+      "note": "Assumes a pepperoni filling.",
+      "ingredients": {
+        "flour": 406,
+        "yeast": 7,
+        "sugar": 4,
+        "olive_oil": 27,
+        "salt": 9,
+        "mozzarella": 224,
+        "ricotta": 246,
+        "pepperoni": 115,
+        "marinara": 370,
+        "egg": 50,
+        "parmesan": 20
+      }
+    },
+    "canolis": {
+      "servings": 10,
+      "grams": 96,
+      "serving": "2 cannoli",
+      "ingredients": {
+        "flour": 250,
+        "sugar": 38,
+        "butter": 64,
+        "egg": 100,
+        "marsala": 44,
+        "egg_white": 10,
+        "oil": 50,
+        "powdered_sugar": 100,
+        "ricotta": 340,
+        "dark_chocolate": 72
+      }
+    },
+    "chilli-oil": {
+      "servings": 16,
+      "grams": 15,
+      "serving": "1 tbsp",
+      "note": "Assumes 1 cup of oil.",
+      "ingredients": {
+        "spices": 18,
+        "dried_onion": 5,
+        "garlic": 3,
+        "salt": 3,
+        "oil": 218
+      }
+    },
+    "chocolate-chip-bannana-bread": {
+      "servings": 10,
+      "grams": 106,
+      "serving": "1 slice",
+      "ingredients": {
+        "flour": 219,
+        "baking_soda": 5,
+        "salt": 2,
+        "butter": 113,
+        "brown_sugar": 160,
+        "egg": 100,
+        "banana": 354,
+        "vanilla": 4,
+        "milk": 61,
+        "chocolate_chips": 170
+      }
+    },
+    "churro-balls": {
+      "servings": 6,
+      "grams": 107,
+      "serving": "about 5 balls",
+      "ingredients": {
+        "milk": 305,
+        "butter": 57,
+        "salt": 3,
+        "flour": 125,
+        "egg": 150,
+        "sugar": 75,
+        "spices": 3,
+        "oil": 50
+      }
+    },
+    "fajita-shrimp-bread-crusted-baked-mac-cheese": {
+      "servings": 6,
+      "grams": 400,
+      "serving": "1 plate",
+      "ingredients": {
+        "pasta": 340,
+        "shrimp": 454,
+        "spices": 10,
+        "salt": 6,
+        "red_pepper": 119,
+        "onion": 110,
+        "butter": 71,
+        "flour": 24,
+        "milk": 610,
+        "cheddar": 226,
+        "jack": 113,
+        "french_bread": 80,
+        "parmesan": 25
+      }
+    },
+    "flan": {
+      "servings": 8,
+      "grams": 144,
+      "serving": "1 slice",
+      "ingredients": {
+        "sugar": 200,
+        "egg": 250,
+        "condensed_milk": 397,
+        "evaporated_milk": 354,
+        "vanilla": 4
+      }
+    },
+    "fried-dumplings": {
+      "servings": 5,
+      "grams": 200,
+      "serving": "10 dumplings",
+      "note": "Assumes about 50 dumplings.",
+      "ingredients": {
+        "chicken_thigh": 500,
+        "wrappers": 400,
+        "onion": 28,
+        "ginger": 6,
+        "garlic": 17,
+        "green_onion": 45,
+        "cornstarch": 3,
+        "soy_sauce": 24,
+        "oyster_sauce": 18,
+        "spices": 1,
+        "salt": 4,
+        "oil": 30
+      }
+    },
+    "garlic-bread-pizza-rolls": {
+      "servings": 6,
+      "grams": 128,
+      "serving": "2 rolls",
+      "ingredients": {
+        "flour": 270,
+        "olive_oil": 8,
+        "salt": 5,
+        "butter": 28,
+        "garlic": 6,
+        "mozzarella": 168,
+        "pepperoni": 60,
+        "marinara": 125,
+        "spices": 1
+      }
+    },
+    "homemade-jam": {
+      "servings": 42,
+      "grams": 20,
+      "serving": "1 tbsp",
+      "note": "Assumes strawberries and 2½ cups of sugar.",
+      "ingredients": {
+        "strawberries": 620,
+        "sugar": 500,
+        "lemon_juice": 31
+      }
+    },
+    "hot-honey-garlic-chicken-sliders": {
+      "servings": 6,
+      "grams": 408,
+      "serving": "2 sliders",
+      "note": "Assumes 12 sliders, with some marinade and dry batter left over.",
+      "ingredients": {
+        "chicken_breast": 907,
+        "buttermilk": 445,
+        "egg": 50,
+        "hot_sauce": 30,
+        "flour": 240,
+        "cornstarch": 120,
+        "spices": 26,
+        "salt": 14,
+        "butter": 57,
+        "salted_butter": 57,
+        "honey": 113,
+        "brown_sugar": 4,
+        "slider_buns": 340,
+        "mayo": 110,
+        "pickles": 120,
+        "oil": 120
+      }
+    },
+    "jerk-chicken-garlic-bread-w-cheese-dip": {
+      "servings": 8,
+      "grams": 179,
+      "serving": "1 piece with dip",
+      "ingredients": {
+        "chicken_thigh": 454,
+        "spices": 18,
+        "salt": 6,
+        "oil": 14,
+        "french_bread": 400,
+        "butter": 57,
+        "garlic": 9,
+        "mozzarella": 224,
+        "cream_cheese": 227,
+        "sour_cream": 58,
+        "cheddar": 57,
+        "pineapple": 62
+      }
+    },
+    "kabsa-ilham": {
+      "servings": 5,
+      "grams": 480,
+      "serving": "1 plate",
+      "note": "Assumes 1 kg of bone-in goat, about 700 g off the bone.",
+      "ingredients": {
+        "olive_oil": 40,
+        "onion": 300,
+        "spices": 25,
+        "tomato_paste": 48,
+        "garlic": 18,
+        "goat": 700,
+        "bouillon": 20,
+        "salt": 6,
+        "molasses": 40,
+        "tomato": 492,
+        "rice": 370
+      }
+    },
+    "kunafa": {
+      "servings": 10,
+      "grams": 105,
+      "serving": "1 slice",
+      "ingredients": {
+        "sugar": 200,
+        "lemon_juice": 5,
+        "phyllo": 250,
+        "butter": 125,
+        "mozzarella": 250,
+        "cream_cheese": 150,
+        "pistachios": 30
+      }
+    },
+    "lamb-chop-gyros": {
+      "servings": 4,
+      "grams": 370,
+      "serving": "1 loaded gyro with fries",
+      "note": "Assumes 1 kg of lamb chops, about 600 g off the bone.",
+      "ingredients": {
+        "lamb": 600,
+        "olive_oil": 54,
+        "lemon_juice": 45,
+        "garlic": 23,
+        "parsley": 10,
+        "salt": 8,
+        "spices": 4,
+        "pita": 256,
+        "pickles": 80,
+        "tomato": 120,
+        "onion": 60,
+        "fries": 340,
+        "greek_yogurt": 245,
+        "cucumber": 75
+      }
+    },
+    "lava-cake": {
+      "servings": 6,
+      "grams": 75,
+      "serving": "1 cake",
+      "ingredients": {
+        "butter": 113,
+        "dark_chocolate": 168,
+        "egg": 100,
+        "egg_yolk": 34,
+        "sugar": 50,
+        "salt": 1,
+        "flour": 16
+      }
+    },
+    "lemon-custard-fruit-tarts-with-a-mixed-berry-jam": {
+      "servings": 8,
+      "grams": 129,
+      "serving": "1 tart",
+      "ingredients": {
+        "flour": 188,
+        "butter": 156,
+        "sugar": 200,
+        "egg_yolk": 68,
+        "lemon_juice": 96,
+        "blueberries": 140,
+        "raspberries": 140,
+        "strawberries": 200
+      }
+    },
+    "macaroon": {
+      "servings": 12,
+      "grams": 66,
+      "serving": "2 macarons",
+      "ingredients": {
+        "almonds": 168,
+        "powdered_sugar": 120,
+        "egg_white": 100,
+        "sugar": 200,
+        "vanilla": 8,
+        "butter": 226,
+        "egg_yolk": 85
+      }
+    },
+    "matcha-tiramisu": {
+      "servings": 6,
+      "grams": 117,
+      "serving": "1 square",
+      "ingredients": {
+        "egg": 100,
+        "sugar": 75,
+        "cream_cheese": 110,
+        "cream": 70,
+        "butter": 47,
+        "ladyfingers": 120
+      }
+    },
+    "nihari-tacos": {
+      "servings": 6,
+      "grams": 308,
+      "serving": "3 tacos",
+      "note": "Assumes 18 small corn tortillas.",
+      "ingredients": {
+        "chuck": 907,
+        "oil": 73,
+        "butter": 13,
+        "onion": 150,
+        "garlic": 17,
+        "ginger": 16,
+        "spices": 14,
+        "salt": 8,
+        "flour": 31,
+        "corn_tortilla": 450,
+        "cilantro": 10
+      }
+    },
+    "nutella-brownies": {
+      "servings": 16,
+      "grams": 53,
+      "serving": "1 brownie",
+      "ingredients": {
+        "butter": 113,
+        "nutella": 296,
+        "sugar": 200,
+        "egg": 100,
+        "vanilla": 4,
+        "flour": 94,
+        "cocoa": 22,
+        "salt": 2,
+        "chocolate_chips": 85
+      }
+    },
+    "oreo-cheesecake": {
+      "servings": 12,
+      "grams": 140,
+      "serving": "1 slice",
+      "ingredients": {
+        "oreos": 407,
+        "butter": 71,
+        "cream_cheese": 680,
+        "sugar": 200,
+        "egg": 150,
+        "sour_cream": 230,
+        "vanilla": 4
+      }
+    },
+    "oxtail-gravy-jollof-rice": {
+      "servings": 6,
+      "grams": 500,
+      "serving": "1 plate",
+      "note": "Assumes about half the oxtail weight is bone. Short rib stands in for oxtail, which the USDA data does not have.",
+      "ingredients": {
+        "short_ribs": 570,
+        "salt": 12,
+        "oil": 68,
+        "onion": 220,
+        "garlic": 9,
+        "tomato_paste": 48,
+        "stock": 480,
+        "worcestershire": 17,
+        "flour": 8,
+        "rice": 555,
+        "tomato": 546,
+        "red_pepper": 119,
+        "jalapeno": 8,
+        "bouillon": 10,
+        "spices": 3,
+        "chicken_stock": 830
+      }
+    },
+    "pad-thai": {
+      "servings": 3,
+      "grams": 340,
+      "serving": "1 plate",
+      "note": "Assumes shrimp.",
+      "ingredients": {
+        "tamarind": 45,
+        "brown_sugar": 40,
+        "fish_sauce": 54,
+        "vinegar": 15,
+        "rice_noodles": 227,
+        "oil": 27,
+        "shrimp": 227,
+        "garlic": 6,
+        "egg": 100,
+        "bean_sprouts": 75,
+        "green_onion": 30,
+        "peanuts": 30
+      }
+    },
+    "pb-dark-chocolate-molten-lava-cookies": {
+      "servings": 8,
+      "grams": 128,
+      "serving": "1 large cookie",
+      "ingredients": {
+        "nutella": 37,
+        "salted_butter": 115,
+        "flour": 150,
+        "bread_flour": 130,
+        "baking_soda": 3,
+        "salt": 5,
+        "brown_sugar": 220,
+        "sugar": 100,
+        "egg": 100,
+        "egg_yolk": 17,
+        "vanilla": 13,
+        "dark_chocolate": 110,
+        "chocolate_chips": 110
+      }
+    },
+    "peach-cobbler": {
+      "servings": 10,
+      "grams": 160,
+      "serving": "1 scoop",
+      "note": "Does not count ice cream or whipped cream.",
+      "ingredients": {
+        "peach": 924,
+        "sugar": 300,
+        "brown_sugar": 55,
+        "lemon_juice": 15,
+        "spices": 4,
+        "cornstarch": 5,
+        "flour": 125,
+        "baking_powder": 9,
+        "salt": 2,
+        "milk": 244,
+        "butter": 113
+      }
+    },
+    "pumpkin-spice-carrot-cake": {
+      "servings": 20,
+      "grams": 142,
+      "serving": "1 slice",
+      "ingredients": {
+        "sugar": 450,
+        "oil": 300,
+        "egg": 200,
+        "spices": 14,
+        "baking_powder": 7,
+        "baking_soda": 3,
+        "salt": 8,
+        "flour": 240,
+        "carrot": 297,
+        "pecans": 313,
+        "pineapple": 113,
+        "coconut": 62,
+        "egg_white": 33,
+        "brown_sugar": 270,
+        "cream": 113,
+        "egg_yolk": 14,
+        "butter": 127,
+        "cream_cheese": 226,
+        "powdered_sugar": 339,
+        "vanilla": 8
+      }
+    },
+    "reeses-dark-chocolate-brownies": {
+      "servings": 16,
+      "grams": 61,
+      "serving": "1 brownie",
+      "ingredients": {
+        "butter": 113,
+        "dark_chocolate": 227,
+        "sugar": 200,
+        "egg": 150,
+        "vanilla": 4,
+        "flour": 94,
+        "cocoa": 22,
+        "salt": 2,
+        "reeses": 225
+      }
+    },
+    "shephards-pie": {
+      "servings": 6,
+      "grams": 350,
+      "serving": "1 plate",
+      "note": "Assumes beef.",
+      "ingredients": {
+        "beef85": 680,
+        "onion": 110,
+        "carrot": 122,
+        "peas": 134,
+        "garlic": 6,
+        "tomato_paste": 32,
+        "stock": 240,
+        "worcestershire": 17,
+        "salt": 8,
+        "potato": 820,
+        "butter": 57,
+        "milk": 122,
+        "cheddar": 57
+      }
+    },
+    "shrimp-alfredo-pasta": {
+      "servings": 4,
+      "grams": 400,
+      "serving": "1 plate",
+      "ingredients": {
+        "pasta": 340,
+        "shrimp": 454,
+        "salt": 6,
+        "spices": 2,
+        "butter": 43,
+        "garlic": 12,
+        "cream": 357,
+        "parmesan": 100
+      }
+    },
+    "smores-cookies": {
+      "servings": 24,
+      "grams": 54,
+      "serving": "1 cookie",
+      "ingredients": {
+        "butter": 227,
+        "brown_sugar": 213,
+        "sugar": 100,
+        "egg": 100,
+        "vanilla": 8,
+        "flour": 344,
+        "baking_soda": 5,
+        "salt": 3,
+        "marshmallows": 75,
+        "chocolate_chips": 170,
+        "graham_crackers": 176
+      }
+    },
+    "spicy-mango-salsa-tacos-steak-shrimp-chicken": {
+      "servings": 4,
+      "grams": 325,
+      "serving": "3 tacos",
+      "note": "Assumes an even mix of steak, shrimp and chicken.",
+      "ingredients": {
+        "mango": 414,
+        "onion": 27,
+        "jalapeno": 14,
+        "lime_juice": 30,
+        "cilantro": 5,
+        "salt": 5,
+        "ribeye": 151,
+        "shrimp": 151,
+        "chicken_breast": 152,
+        "spices": 14,
+        "oil": 14,
+        "corn_tortilla": 300,
+        "cabbage": 100,
+        "cotija": 60
+      }
+    },
+    "steak-sandwich-fries": {
+      "servings": 4,
+      "grams": 338,
+      "serving": "1 sandwich with fries",
+      "ingredients": {
+        "ribeye": 454,
+        "oil": 79,
+        "butter": 28,
+        "garlic": 6,
+        "onion": 110,
+        "salt": 6,
+        "provolone": 80,
+        "mayo": 56,
+        "rolls": 300,
+        "potato": 660
+      }
+    },
+    "sticky-coffee-bannana-date-cake": {
+      "servings": 9,
+      "grams": 148,
+      "serving": "1 square with sauce",
+      "ingredients": {
+        "dates": 147,
+        "baking_soda": 5,
+        "butter": 184,
+        "molasses": 60,
+        "brown_sugar": 367,
+        "egg": 100,
+        "banana": 118,
+        "vanilla": 8,
+        "flour": 167,
+        "baking_powder": 7,
+        "salt": 3,
+        "cream": 119
+      }
+    },
+    "strawberry-cheesecake-danishes": {
+      "servings": 8,
+      "grams": 80,
+      "serving": "1 danish",
+      "ingredients": {
+        "puff_pastry": 270,
+        "cream_cheese": 170,
+        "sugar": 78,
+        "vanilla": 4,
+        "egg": 20,
+        "strawberries": 180
+      }
+    },
+    "strawberry-chocolate-layered-crepe-cake": {
+      "servings": 10,
+      "grams": 190,
+      "serving": "1 slice",
+      "ingredients": {
+        "flour": 250,
+        "egg": 200,
+        "milk": 610,
+        "butter": 43,
+        "sugar": 88,
+        "cocoa": 11,
+        "cream": 546,
+        "strawberries": 332,
+        "dark_chocolate": 70
+      }
+    },
+    "strawberry-crepe-roll-cake": {
+      "servings": 8,
+      "grams": 175,
+      "serving": "1 serving of pinwheels",
+      "ingredients": {
+        "flour": 188,
+        "egg": 150,
+        "milk": 488,
+        "butter": 28,
+        "sugar": 50,
+        "cream": 357,
+        "strawberries": 250,
+        "jam": 80
+      }
+    },
+    "turkish-shawarmas": {
+      "servings": 6,
+      "grams": 290,
+      "serving": "1 wrap",
+      "ingredients": {
+        "chicken_thigh": 907,
+        "brown_sugar": 20,
+        "spices": 18,
+        "salt": 12,
+        "garlic": 15,
+        "olive_oil": 40,
+        "pita": 360,
+        "onion": 100,
+        "tomato": 200,
+        "pickles": 100,
+        "yogurt": 245,
+        "lemon_juice": 15
+      }
+    }
+  }
+}

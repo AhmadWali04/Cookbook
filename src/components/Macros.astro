@@ -1,0 +1,33 @@
+---
+// The "Macros" button under a recipe. The numbers come from `npm run macros`; a recipe without any shows no button.
+import macros from '../data/macros.json';
+
+interface Macro { servings: number; grams: number; serving: string; note?: string; kcal: number; protein: number; carbs: number; fiber: number; sugar: number; fat: number; saturated: number; cholesterol: number; sodium: number }
+const m = (macros as Record<string, Macro>)[Astro.props.id];
+const rows = m && ([
+  ['Calories', m.kcal, '', 0], ['Protein', m.protein, ' g', 1], ['Carbs', m.carbs, ' g', 1], ['Fiber', m.fiber, ' g', 1, true], ['Sugar', m.sugar, ' g', 1, true],
+  ['Fat', m.fat, ' g', 1], ['Saturated fat', m.saturated, ' g', 1, true], ['Cholesterol', m.cholesterol, ' mg', 0], ['Sodium', m.sodium, ' mg', 0],
+] as [string, number, string, number, boolean?][]);
+const show = (v: number, unit: string, digits: number) => v.toLocaleString('en-CA', { maximumFractionDigits: v < 10 ? digits : 0 }) + unit;
+---
+{m && <details class="macros">
+  <summary class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>Macros</summary>
+  <p>Serves about {m.servings}. One serving is {m.serving}, roughly {m.grams} g.</p>
+  <table>
+    <thead><tr><th scope="col">Nutrition facts</th><th scope="col">Per serving</th><th scope="col">Per 100 g</th></tr></thead>
+    <tbody>{rows.map(([name, v, unit, digits, part]) => <tr><th scope="row" class:list={{ part }}>{name}</th><td>{show(v, unit, digits)}</td><td>{show((v / m.grams) * 100, unit, digits)}</td></tr>)}</tbody>
+  </table>
+  <p class="small">An estimate, worked out from USDA FoodData Central. {m.note}</p>
+  <button type="button" class="btn" id="copy-link">Copy link for MyFitnessPal</button>
+  <p class="small" role="status" id="copy-told">Paste it into the recipe importer in MyFitnessPal and choose {m.servings} servings. Its totals may differ a little from these.</p>
+</details>}
+<script>
+  const button = document.getElementById('copy-link'), told = document.getElementById('copy-told');
+  button?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.origin + location.pathname);
+      button.textContent = 'Link copied';
+      setTimeout(() => { button.textContent = 'Copy link for MyFitnessPal'; }, 2500);
+    } catch { told!.textContent = 'The link could not be copied. Copy this page’s address from your browser instead.'; }
+  });
+</script>

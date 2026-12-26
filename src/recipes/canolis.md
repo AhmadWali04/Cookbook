@@ -3,6 +3,10 @@ title: "Canolis"
 type: Dessert
 photo: /photos/canolis.jpg
 added: "2026-09-26T22:59:04-04:00"
+prep: 45
+cook: 20
+inactive: 30
+difficulty: 4
 ---
 
 ## Ingredients

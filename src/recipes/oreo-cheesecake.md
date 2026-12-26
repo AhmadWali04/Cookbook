@@ -3,6 +3,10 @@ title: "Oreo Cheesecake"
 type: Dessert
 photo: /photos/oreo-cheesecake.jpg
 added: "2026-09-26T23:00:33-04:00"
+prep: 25
+cook: 70
+inactive: 360
+difficulty: 3
 ---
 
 ## Ingredients

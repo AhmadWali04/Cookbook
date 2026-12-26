@@ -3,6 +3,10 @@ title: "Matcha Tiramisu"
 type: Dessert
 photo: /photos/matcha-tiramisu.jpg
 added: "2026-09-26T22:44:53-04:00"
+prep: 30
+cook: 5
+inactive: 60
+difficulty: 3
 ---
 
 ## Ingredients

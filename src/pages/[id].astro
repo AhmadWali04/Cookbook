@@ -2,7 +2,9 @@
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { base } from '../lib/base';
-import { all, checklist, html, isIngredients, isSteps, photoOf, sections, type Recipe } from '../lib/recipes';
+import Macros from '../components/Macros.astro';
+import macros from '../data/macros.json';
+import { all, checklist, html, ingredients, isIngredients, isSteps, photoOf, sections, steps as stepLines, time, type Recipe } from '../lib/recipes';
 
 export async function getStaticPaths() {
   return (await all()).map((recipe) => ({ params: { id: recipe.id }, props: { recipe } }));
@@ -11,12 +13,37 @@ const { recipe } = Astro.props as { recipe: Recipe };
 const parts = sections(recipe), photo = photoOf(recipe);
 const ing = parts.find(isIngredients), steps = parts.find(isSteps);
 const rest = parts.filter((p) => p !== ing && p !== steps && p.tokens.length);
+const { prep, cook, inactive, difficulty } = recipe.data;
+const times = prep == null && cook == null ? [] : [['Prep', prep ?? 0], ['Cook', cook ?? 0], ['Inactive', inactive ?? 0], ['Total', (prep ?? 0) + (cook ?? 0) + (inactive ?? 0)]] as const;
 const card = photo && (await getImage({ src: photo, width: Math.min(1200, photo.width), format: 'jpeg' }));
+
+// The recipe in the schema.org format, so that apps such as MyFitnessPal can import it from its link.
+const m = (macros as Record<string, (typeof macros)['flan']>)[recipe.id];
+const iso = (minutes?: number | null) => (minutes ? `PT${minutes}M` : undefined);
+const details = parts.length > 0 && JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Recipe',
+  name: recipe.data.title, author: { '@type': 'Person', name: 'Ahmad' }, datePublished: recipe.data.added.toISOString(),
+  image: card && Astro.site ? [new URL(card.src, Astro.site).href] : undefined,
+  recipeCategory: recipe.data.type, prepTime: iso(prep), cookTime: iso(cook), totalTime: iso((prep ?? 0) + (cook ?? 0) + (inactive ?? 0)),
+  recipeYield: m && [`${m.servings}`, `${m.servings} servings`],
+  recipeIngredient: ingredients(recipe),
+  recipeInstructions: stepLines(recipe).map((text) => ({ '@type': 'HowToStep', text })),
+  nutrition: m && {
+    '@type': 'NutritionInformation', servingSize: `${m.serving} (${m.grams} g)`, calories: `${Math.round(m.kcal)} calories`,
+    proteinContent: `${m.protein} g`, carbohydrateContent: `${m.carbs} g`, fiberContent: `${m.fiber} g`, sugarContent: `${m.sugar} g`,
+    fatContent: `${m.fat} g`, saturatedFatContent: `${m.saturated} g`, cholesterolContent: `${m.cholesterol} mg`, sodiumContent: `${m.sodium} mg`,
+  },
+}).replaceAll('<', '\\u003c');
 ---
 <Base title={`${recipe.data.title} | Ahmad’s cookbook`} description={`${recipe.data.title}, from Ahmad’s cookbook.`} image={card?.src} reading>
+  {details && <script is:inline slot="head" type="application/ld+json" set:html={details} />}
   <article id="recipe" data-id={recipe.id}>
     <div class="top"><a class="btn" id="back" href={base}>Back to all recipes</a></div>
     <h1>{recipe.data.title}</h1>
+    {(times.length > 0 || difficulty) && <dl class="facts">
+      {times.map(([name, m]) => <div><dt>{name}</dt><dd>{m ? time(m) : 'None'}</dd></div>)}
+      {difficulty && <div><dt>Difficulty</dt><dd class="stars" role="img" aria-label={`${difficulty} out of 5 stars`}>{'★'.repeat(difficulty)}<span>{'★'.repeat(5 - difficulty)}</span></dd></div>}
+    </dl>}
     {!parts.length && !photo && <p class="bare">This one isn’t written up yet.</p>}
     <div class="cols">
       <div>
@@ -26,6 +53,7 @@ const card = photo && (await getImage({ src: photo, width: Math.min(1200, photo.
       <div>
         {steps && <><h2>{steps.title}</h2><div class="steps" set:html={checklist(steps.tokens, 's')} /></>}
         {rest.map((p) => <section class="notes">{p.title && <h2>{p.title}</h2>}<Fragment set:html={html(p.tokens)} /></section>)}
+        <Macros id={recipe.id} />
       </div>
     </div>
   </article>

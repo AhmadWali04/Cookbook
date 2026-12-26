@@ -3,6 +3,10 @@ title: "Smores Cookies"
 type: Dessert
 photo: /photos/smores-cookies.jpg
 added: "2026-09-26T22:57:05-04:00"
+prep: 20
+cook: 25
+inactive: 5
+difficulty: 1
 ---
 
 ## Ingredients

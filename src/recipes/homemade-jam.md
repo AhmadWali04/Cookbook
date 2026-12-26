@@ -2,6 +2,10 @@
 title: "Homemade Jam"
 type: Sauce
 added: "2026-09-26T23:05:28-04:00"
+prep: 10
+cook: 30
+inactive: 75
+difficulty: 2
 ---
 
 ## Ingredients

@@ -3,6 +3,10 @@ title: "Macaroon"
 type: Dessert
 photo: /photos/macaroon.jpg
 added: "2026-06-05T22:25:52-04:00"
+prep: 90
+cook: 30
+inactive: 1510
+difficulty: 5
 ---
 
 ## Ingredients

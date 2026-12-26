@@ -3,6 +3,10 @@ title: "Peach Cobbler *"
 type: Dessert
 photo: /photos/peach-cobbler.jpg
 added: "2026-09-26T22:32:33-04:00"
+prep: 20
+cook: 45
+inactive: 10
+difficulty: 2
 ---
 
 ## Ingredients

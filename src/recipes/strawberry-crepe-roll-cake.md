@@ -3,6 +3,10 @@ title: "Strawberry Crepe Roll Cake"
 type: Dessert
 photo: /photos/strawberry-crepe-roll-cake.jpg
 added: "2026-09-26T23:03:41-04:00"
+prep: 25
+cook: 25
+inactive: 50
+difficulty: 3
 ---
 
 ## Ingredients

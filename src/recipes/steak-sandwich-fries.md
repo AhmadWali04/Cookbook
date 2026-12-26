@@ -3,6 +3,10 @@ title: "Steak Sandwich & Fries"
 type: Dinner
 photo: /photos/steak-sandwich-fries.jpg
 added: "2026-09-26T22:37:59-04:00"
+prep: 25
+cook: 50
+inactive: 30
+difficulty: 3
 ---
 
 ## Ingredients

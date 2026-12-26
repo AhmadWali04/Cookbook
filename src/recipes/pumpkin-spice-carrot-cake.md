@@ -3,6 +3,10 @@ title: "Pumpkin Spice Carrot Cake"
 type: Dessert
 photo: /photos/pumpkin-spice-carrot-cake.jpg
 added: "2026-06-05T22:17:08-04:00"
+prep: 60
+cook: 75
+inactive: 90
+difficulty: 4
 ---
 
 ## Ingredients
