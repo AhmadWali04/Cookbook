@@ -1,0 +1,38 @@
+---
+import '@fontsource/figtree/400.css';
+import '@fontsource/figtree/500.css';
+import '@fontsource/hepta-slab/500.css';
+import '../styles/site.css';
+import { base } from '../lib/base';
+
+interface Props { title: string; description: string; image?: string; reading?: boolean }
+const { title, description, image, reading } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    {image && Astro.site && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+    <link rel="icon" href={`${base}favicon.svg`} />
+  </head>
+  <body class:list={{ reading }}>
+    <header class="cover"><div class="wrap">
+      <div class="find">
+        <a class="home" href={base}>{reading ? <b>Ahmad’s cookbook</b> : <h1>Ahmad’s cookbook</h1>}</a>
+        <slot name="find" />
+      </div>
+      <slot name="box" />
+    </div></header>
+    <main class="wrap">
+      <slot />
+      <footer>
+        <p>Most of my recipes are either made with my mom, found online, or I freestyle. I’ll try leaving citations to people’s recipes I’ve used.</p>
+        <p>If you see me post a recipe on my <a href="https://www.instagram.com/ahmadwali04/">Instagram</a>, assume it is (or will be) in this cookbook somewhere.</p>
+      </footer>
+    </main>
+  </body>
+</html>

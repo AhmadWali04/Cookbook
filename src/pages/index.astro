@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { base } from '../lib/base';
+import { TYPES, slug } from '../lib/types';
+import { all, ingredients, photoOf } from '../lib/recipes';
+
+const recipes = (await all()).map((r) => ({ id: r.id, ...r.data, ing: ingredients(r), pic: photoOf(r) }));
+const groups = TYPES.map((type) => ({ type, items: recipes.filter((r) => r.type === type) }));
+const facts = (r: (typeof recipes)[number]) => ({
+  'data-id': r.id, 'data-type': slug(r.type), 'data-name': r.title, 'data-ing': JSON.stringify(r.ing), 'data-added': +r.added,
+});
+---
+<Base title="Ahmad’s cookbook" description="Ahmad’s recipes, searchable by dish or ingredient and sorted by meal type.">
+  <Fragment slot="find">
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+      <input id="q" name="q" type="search" placeholder="Search a dish or an ingredient" aria-label="Search recipes" autocomplete="off" />
+      <button type="button" id="clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+    </div>
+    <nav class="types" id="types" aria-label="Meal types">
+      <a href="#" data-type="" aria-current="true">All <span class="count">{recipes.length}</span></a>
+      {groups.filter((g) => g.items.length).map((g) => <a href={'#' + slug(g.type)} data-type={slug(g.type)}>{g.type} <span class="count">{g.items.length}</span></a>)}
+    </nav>
+  </Fragment>
+  <figure class="box" id="box" slot="box" aria-hidden="true" data-types={JSON.stringify(groups.map((g) => [g.type, slug(g.type), g.items.length]))}>
+    <div id="stage"></div><figcaption id="read">Pick a card</figcaption>
+  </figure>
+
+  <div class="tools">
+    <div class="views"><button type="button" id="v-gallery" aria-pressed="true">Gallery</button><button type="button" id="v-table" aria-pressed="false">Table</button></div>
+    <select id="sort" name="sort" aria-label="Sort recipes"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A to Z</option></select>
+  </div>
+  <p class="quiet" role="status" id="told"></p>
+
+  <div id="gallery">
+    {groups.filter((g) => g.items.length).map((g) => (
+      <details open data-group={slug(g.type)}>
+        <summary>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          <h2>{g.type}</h2><span class="count">{g.items.length}</span>
+        </summary>
+        <div class="grid">
+          {g.items.map((r) => (
+            <a class="card item" href={`${base}${r.id}/`} {...facts(r)}>
+              {r.pic
+                ? <span class="pic"><Image src={r.pic} alt="" widths={[320, 640, 900]} sizes="(max-width: 560px) 92vw, 300px" quality={78} /></span>
+                : <span class="pic index">{r.ing.slice(0, 4).map((i) => <span>{i}</span>)}</span>}
+              <span class="name">{r.title}</span>
+              <span class="hit" hidden></span>
+            </a>
+          ))}
+        </div>
+      </details>
+    ))}
+  </div>
+
+  <table id="table" hidden>
+    <thead><tr><th>Recipe</th><th>Meal type</th><th>Main ingredients</th></tr></thead>
+    <tbody>
+      {recipes.map((r) => (
+        <tr class="item" {...facts(r)}>
+          <td><a href={`${base}${r.id}/`}>
+            <span class="pic">{r.pic ? <Image src={r.pic} alt="" width={160} quality={70} /> : r.title[0]}</span>
+            <span>{r.title}</span></a></td>
+          <td>{r.type}</td>
+          <td>{r.ing.slice(0, 3).join(', ')}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <div class="none" id="none" hidden><h2></h2><p></p><button type="button" class="btn" id="reset">Clear search</button></div>
+
+  <script>
+    import '../scripts/gallery';
+  </script>
+  <script is:inline src={`${base}hairline-kernel.js`}></script>
+  <script is:inline define:vars={{ src: `${base}recipe-box.js` }}>
+    // The recipe box: hover a card to read it, click it to see that meal type.
+    window.hairline = (figure) => {
+      const $ = (id) => document.getElementById(id), stage = $('stage'), types = JSON.parse($('box').dataset.types);
+      HL.inject(document);
+      stage.setAttribute('data-hairline', figure.name);
+      const svg = HL.mk('svg', { viewBox: '0 0 400 320', 'aria-hidden': 'true' }, stage);
+      let picked;
+      figure.mount({ stage, svg, read: { set textContent(v) {
+        picked = types.find((t) => t[0].toLowerCase() === v);
+        $('read').textContent = picked ? `${picked[0]}, ${picked[2]} ${picked[2] === 1 ? 'recipe' : 'recipes'}` : 'Pick a card';
+      } } }, figure.range[1]);
+      $('box').onclick = () => { if (picked) location.hash = '#' + picked[1] === location.hash ? '' : picked[1]; };
+    };
+    const s = document.createElement('script'); s.src = src; document.body.append(s);
+  </script>
+</Base>

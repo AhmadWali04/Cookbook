@@ -1,0 +1,46 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { base } from '../lib/base';
+import { all, checklist, html, isIngredients, isSteps, photoOf, sections, type Recipe } from '../lib/recipes';
+
+export async function getStaticPaths() {
+  return (await all()).map((recipe) => ({ params: { id: recipe.id }, props: { recipe } }));
+}
+const { recipe } = Astro.props as { recipe: Recipe };
+const parts = sections(recipe), photo = photoOf(recipe);
+const ing = parts.find(isIngredients), steps = parts.find(isSteps);
+const rest = parts.filter((p) => p !== ing && p !== steps && p.tokens.length);
+const card = photo && (await getImage({ src: photo, width: Math.min(1200, photo.width), format: 'jpeg' }));
+---
+<Base title={`${recipe.data.title} | Ahmad’s cookbook`} description={`${recipe.data.title}, from Ahmad’s cookbook.`} image={card?.src} reading>
+  <article id="recipe" data-id={recipe.id}>
+    <div class="top"><a class="btn" id="back" href={base}>Back to all recipes</a></div>
+    <h1>{recipe.data.title}</h1>
+    {!parts.length && !photo && <p class="bare">This one isn’t written up yet.</p>}
+    <div class="cols">
+      <div>
+        {photo && <Image class="photo" src={photo} alt={recipe.data.title} widths={[480, 800, 1200].filter((w) => w < photo.width).concat(Math.min(1600, photo.width))} sizes="(max-width: 620px) 94vw, 560px" quality={82} loading="eager" fetchpriority="high" />}
+        {ing && <><h2>{ing.title}</h2><div class="ing" set:html={checklist(ing.tokens, 'i')} /></>}
+      </div>
+      <div>
+        {steps && <><h2>{steps.title}</h2><div class="steps" set:html={checklist(steps.tokens, 's')} /></>}
+        {rest.map((p) => <section class="notes">{p.title && <h2>{p.title}</h2>}<Fragment set:html={html(p.tokens)} /></section>)}
+      </div>
+    </div>
+  </article>
+  <script>
+    // Ticks last until the tab is closed, so a phone that reloads mid-recipe keeps your place.
+    const page = document.getElementById('recipe')!, key = 'ticks:' + page.dataset.id;
+    const boxes = [...page.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+    try {
+      const done = JSON.parse(sessionStorage.getItem(key) ?? '[]');
+      boxes.forEach((b) => (b.checked = done.includes(b.id)));
+      const back = document.getElementById('back') as HTMLAnchorElement, from = sessionStorage.getItem('from');
+      if (from && from !== '#') { back.href += from; back.textContent = 'Back to ' + from.slice(1).replace('-', ' '); }
+    } catch { /* fine without */ }
+    page.addEventListener('change', () => {
+      try { sessionStorage.setItem(key, JSON.stringify(boxes.filter((b) => b.checked).map((b) => b.id))); } catch { /* fine without */ }
+    });
+  </script>
+</Base>

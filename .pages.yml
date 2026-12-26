@@ -1,0 +1,52 @@
+# The editing form at https://app.pagescms.org
+media:
+  input: src/photos
+  output: /photos
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: recipes
+    label: Recipes
+    type: collection
+    path: src/recipes
+    filename: '{primary}.md'
+    create:
+      label: Add a recipe
+    fields:
+      - name: title
+        label: Name
+        type: string
+        required: true
+      - name: type
+        label: Meal type
+        type: select
+        required: true
+        options:
+          values: [Dessert, Dinner, Sauce, Breakfast, Sides, Meal Prep]
+      - name: photo
+        label: Photo
+        type: image
+        description: Optional. On an iPhone, tap Options in the photo picker and turn Location off first.
+      - name: added
+        label: Added
+        type: date
+        options:
+          time: true
+          timezone: America/Toronto
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: body
+        label: Recipe
+        type: rich-text
+        default: |
+          ## Ingredients
+
+          - 
+
+          ## Steps
+
+          1. 
+
+          ## Notes
+
+          - 
