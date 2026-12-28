@@ -1,12 +1,13 @@
 ---
 title: "Oreo Cheesecake"
 type: Dessert
+description: "Thick, creamy and a little tangy, with a crunchy Oreo crust and chunks of cookie all the way through. It’s an American dessert based on the classic baked cheesecake New York is known for."
 photo: /photos/oreo-cheesecake.jpg
 added: "2026-09-26T23:00:33-04:00"
 prep: 25
 cook: 70
 inactive: 360
-difficulty: 3
+difficulty: Medium
 ---
 
 ## Ingredients

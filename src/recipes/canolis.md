@@ -1,12 +1,13 @@
 ---
 title: "Canolis"
 type: Dessert
+description: "A crisp, bubbly fried shell filled with sweet, creamy ricotta, a little cinnamon and dark chocolate. They come from Sicily in Italy, where they were traditionally made for Carnival."
 photo: /photos/canolis.jpg
 added: "2026-09-26T22:59:04-04:00"
 prep: 45
 cook: 20
 inactive: 30
-difficulty: 4
+difficulty: Hard
 ---
 
 ## Ingredients

@@ -6,7 +6,7 @@ added: "2026-09-26T22:34:19-04:00"
 prep: 25
 cook: 45
 inactive: 0
-difficulty: 3
+difficulty: Medium
 ---
 
 ## Ingredients

@@ -1,12 +1,13 @@
 ---
 title: "Matcha Tiramisu"
 type: Dessert
+description: "Light, creamy mascarpone over soft ladyfingers, with earthy, slightly bitter matcha in place of the usual coffee. It’s a mix of two countries: tiramisu comes from northern Italy, and matcha is Japanese green tea."
 photo: /photos/matcha-tiramisu.jpg
 added: "2026-09-26T22:44:53-04:00"
 prep: 30
 cook: 5
 inactive: 60
-difficulty: 3
+difficulty: Medium
 ---
 
 ## Ingredients

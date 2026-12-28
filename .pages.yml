@@ -24,6 +24,10 @@ content:
         required: true
         options:
           values: [Dessert, Dinner, Sauce, Breakfast, Sides, Meal Prep]
+      - name: description
+        label: Description
+        type: text
+        description: Two or three sentences on what it tastes like and where it is from.
       - name: photo
         label: Photo
         type: image
@@ -46,11 +50,10 @@ content:
         type: number
         description: Chilling, resting, marinating or rising.
       - name: difficulty
-        label: Difficulty (1 to 5)
-        type: number
+        label: Difficulty
+        type: select
         options:
-          min: 1
-          max: 5
+          values: [Easy, Medium, Hard]
       - name: body
         label: Recipe
         type: rich-text

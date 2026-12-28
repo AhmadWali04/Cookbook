@@ -1,12 +1,13 @@
 ---
 title: "Churro Balls"
 type: Dessert
+description: "Crisp on the outside and soft, almost custardy inside, with a coating of cinnamon sugar. They’re a bite-sized take on churros, which come from Spain and are loved all over Latin America."
 photo: /photos/churro-balls.jpg
 added: "2026-09-26T22:30:52-04:00"
 prep: 15
 cook: 25
 inactive: 120
-difficulty: 3
+difficulty: Medium
 ---
 
 ## Ingredients

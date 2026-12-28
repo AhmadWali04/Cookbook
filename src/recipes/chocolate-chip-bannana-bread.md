@@ -1,12 +1,13 @@
 ---
 title: "Chocolate Chip Bannana Bread"
 type: Dessert
+description: "Moist, soft and sweet from very ripe bananas, with pockets of melted chocolate in every slice. Banana bread is an American classic that took off in home kitchens in the 1930s."
 photo: /photos/chocolate-chip-bannana-bread.jpg
 added: "2026-09-26T22:51:27-04:00"
 prep: 15
 cook: 60
 inactive: 60
-difficulty: 1
+difficulty: Easy
 ---
 
 ## Ingredients

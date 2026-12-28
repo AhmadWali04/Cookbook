@@ -1,12 +1,13 @@
 ---
 title: "Lemon Custard Fruit Tarts with a Mixed Berry Jam"
 type: Dessert
+description: "A crisp, buttery shell with tangy lemon custard, sweet berry jam and fresh fruit on top. Fruit tarts like these are a staple of French bakeries, while the lemon filling is close to an English lemon curd."
 photo: /photos/lemon-custard-fruit-tarts-with-a-mixed-berry-jam.jpg
 added: "2026-09-26T23:02:29-04:00"
 prep: 45
 cook: 45
 inactive: 105
-difficulty: 4
+difficulty: Hard
 ---
 
 ## Ingredients

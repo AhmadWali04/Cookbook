@@ -3,7 +3,7 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getEleme
 const items = [...document.querySelectorAll<HTMLElement>('.item')].map((el) => ({
   el, type: el.dataset.type!, name: el.dataset.name!, added: Number(el.dataset.added),
   ing: JSON.parse(el.dataset.ing!) as string[], card: el.classList.contains('card'),
-  // a recipe that has no times or stars yet is NaN here, which matches no filter
+  // a recipe that has no times or difficulty yet is NaN here, which matches no filter
   prep: Number(el.dataset.prep), total: Number(el.dataset.total), difficulty: Number(el.dataset.difficulty),
 }));
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -72,7 +72,7 @@ function update() {
   $('none').hidden = !!shown;
   if (!shown) {
     $('none').querySelector('h2')!.textContent = filtered ? 'No recipe matches these filters' : words.length ? `No recipe matches “${search.value.trim()}”` : 'Nothing here yet';
-    $('none').querySelector('p')!.textContent = filtered ? 'Try a longer time or a higher difficulty, or look in every meal type.' : words.length ? 'Try one ingredient, like garlic, or look in every meal type.' : 'This meal type has no recipes so far.';
+    $('none').querySelector('p')!.textContent = filtered ? 'Try a longer time or a harder difficulty, or look in every meal type.' : words.length ? 'Try one ingredient, like garlic, or look in every meal type.' : 'This meal type has no recipes so far.';
     $('reset').textContent = filtered ? 'Clear search and filters' : words.length ? 'Clear search' : 'Show all recipes';
   }
   clearTimeout(telling);

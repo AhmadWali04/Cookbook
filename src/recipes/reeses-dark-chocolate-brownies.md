@@ -1,12 +1,13 @@
 ---
 title: "Reeses Dark Chocolate Brownies"
 type: Dessert
+description: "Fudgy dark chocolate brownies with salty-sweet pockets of peanut butter. Both halves are American: brownies date back to around 1900, and Reese’s cups were first made in Pennsylvania in the 1920s."
 photo: /photos/reeses-dark-chocolate-brownies.jpg
 added: "2026-09-26T22:59:36-04:00"
 prep: 15
 cook: 30
 inactive: 60
-difficulty: 1
+difficulty: Easy
 ---
 
 ## Ingredients

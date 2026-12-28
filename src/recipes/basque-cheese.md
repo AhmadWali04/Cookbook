@@ -1,12 +1,13 @@
 ---
 title: "Basque Cheese"
 type: Dessert
+description: "Rich, creamy and barely set in the middle, with a dark top that tastes like bittersweet caramel. It comes from San Sebastián in Spain’s Basque Country, where the restaurant La Viña made it famous. Unlike most cheesecakes, it has no crust and is meant to look burnt."
 photo: /photos/basque-cheese.jpg
 added: "2026-09-26T22:55:26-04:00"
 prep: 15
 cook: 65
 inactive: 180
-difficulty: 2
+difficulty: Easy
 ---
 
 ## Ingredients

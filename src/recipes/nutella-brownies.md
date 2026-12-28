@@ -1,12 +1,13 @@
 ---
 title: "Nutella Brownies"
 type: Dessert
+description: "Dense, fudgy and full of chocolate, with a nutty hazelnut flavor from the Nutella. Brownies are American and date back to around 1900, while Nutella comes from Piedmont in Italy."
 photo: /photos/nutella-brownies.jpg
 added: "2026-09-26T22:52:34-04:00"
 prep: 10
 cook: 30
 inactive: 60
-difficulty: 1
+difficulty: Easy
 ---
 
 ## Ingredients

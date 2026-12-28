@@ -105,8 +105,8 @@ h2{font-size:var(--text-xl)}
 /* each recipe's box has its own beige */
 .shade-0{background:var(--color-box-0)}.shade-1{background:var(--color-box-1)}.shade-2{background:var(--color-box-2)}.shade-3{background:var(--color-box-3)}.shade-4{background:var(--color-box-4)}.shade-5{background:var(--color-box-5)}
 .card .pic{border-radius:var(--radius-control)}
-.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--space-sm);margin-top:auto;padding-top:var(--space-xs);font-size:var(--text-sm);color:var(--color-ink-2);font-variant-numeric:tabular-nums}
-.meta .stars span{color:var(--color-line)}
+.meta{display:grid;gap:2px;margin-top:auto;padding-top:var(--space-xs);font-size:var(--text-sm);color:var(--color-ink-2);font-variant-numeric:tabular-nums}
+.meta .row{display:flex;justify-content:space-between;gap:var(--space-sm)}
 mark{background:var(--color-mark);color:inherit}
 /* A recipe with no photo shows its own index card */
 .index{padding:var(--space-md) 20px;background:repeating-linear-gradient(transparent 0 31px,var(--color-rule) 31px 32px) 0 var(--space-md)/100% 160px no-repeat,var(--color-paper-2);box-shadow:inset 0 0 0 1px var(--color-rule);font-family:var(--font-display);font-size:.9375rem;line-height:32px;text-align:left;color:var(--color-ink-2)}
@@ -120,7 +120,7 @@ tbody tr{transition:background-color var(--dur-micro) var(--ease-out)}
 tbody tr:hover{background:var(--color-paper-2)}
 td a{display:flex;align-items:center;gap:var(--space-md);min-height:44px;color:var(--color-ink);font-weight:500;text-decoration:none}
 td .pic{flex:none;display:grid;grid-template-rows:100%;place-items:center;width:64px;border-radius:var(--radius-sm);font-family:var(--font-display);font-size:var(--text-lg);color:var(--color-muted)}
-#table .stars,#table td:last-child{white-space:nowrap}
+#table td:last-child{white-space:nowrap}
 #table td:last-child{font-variant-numeric:tabular-nums}
 .none{padding-block:var(--space-2xl)}
 .none h2{font-size:var(--text-2xl)}
@@ -136,10 +136,10 @@ td .pic{flex:none;display:grid;grid-template-rows:100%;place-items:center;width:
 /* times and difficulty, under the title */
 #recipe h1:has(+.facts){margin-bottom:var(--space-md)}
 .facts{display:flex;flex-wrap:wrap;gap:var(--space-sm) var(--space-xl);margin:0 0 var(--space-xl)}
+.about-dish{margin-bottom:var(--space-xl);font-size:var(--text-lg);color:var(--color-ink-2)}
+.facts:has(+.about-dish){margin-bottom:var(--space-lg)}
 .facts dt{font-size:var(--text-sm);color:var(--color-muted)}
 .facts dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
-.stars{letter-spacing:.1em}
-.stars span{color:var(--color-rule)}
 .macros{margin-top:var(--space-xl)}
 .macros summary{display:inline-flex;gap:var(--space-2xs);padding-left:var(--space-sm)}
 .macros p{margin-top:var(--space-md);color:var(--color-ink-2)}
@@ -176,7 +176,7 @@ main{padding-bottom:var(--space-2xl)}
   .cover .wrap{grid-template-columns:minmax(0,1fr);padding-block:var(--space-lg) var(--space-xs)}.wrap>.roger{display:none}
   body:not(.reading) .home .roger{display:block;width:1.8em}body:not(.reading) .home{gap:var(--space-xs);font-size:min(2rem,(100vw - 40px)/12.4)}.home h1{font-size:inherit}.home :is(h1,b){white-space:nowrap}.reading .home{gap:var(--space-xs)}.reading .home .roger{width:46px}
   .find{gap:var(--space-md)}.types{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scrollbar-width:none}
-  .cols{grid-template-columns:minmax(0,1fr)}#table :is(td,th):nth-child(2){display:none}#table td a{gap:var(--space-xs)}#table .pic{width:44px}#table :is(td,th){padding-right:var(--space-xs)}#table :is(td,th):last-child{padding-right:0}#table td:not(:first-child){font-size:var(--text-sm)}#table .stars{letter-spacing:0}
+  .cols{grid-template-columns:minmax(0,1fr)}#table :is(td,th):nth-child(2){display:none}#table td a{gap:var(--space-xs)}#table .pic{width:44px}#table :is(td,th){padding-right:var(--space-xs)}#table :is(td,th):last-child{padding-right:0}#table td:not(:first-child){font-size:var(--text-sm)}
   .btn,.views button,.tools select{min-height:44px}.tools select{flex:1 1 40%}.reading .cover .wrap{padding-block:var(--space-md)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media print{.cover,.top{display:none}.cols{gap:24px}body{background:none}}

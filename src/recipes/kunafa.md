@@ -1,12 +1,13 @@
 ---
 title: "Kunafa"
 type: Dessert
+description: "Crunchy, buttery shredded pastry around warm, stretchy cheese, soaked in sweet syrup and topped with pistachios. It’s a Middle Eastern dessert, and the best-known cheese version comes from Nablus in Palestine."
 photo: /photos/kunafa.jpg
 added: "2026-09-26T22:54:16-04:00"
 prep: 20
 cook: 55
 inactive: 10
-difficulty: 3
+difficulty: Medium
 ---
 
 ## Ingredients

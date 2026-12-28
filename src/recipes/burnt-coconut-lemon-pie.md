@@ -1,12 +1,13 @@
 ---
 title: "Burnt Coconut Lemon Pie"
 type: Dessert
+description: "Chewy, toasty coconut on top with a sweet, buttery custard underneath and enough lemon to keep it bright. It’s a twist on the coconut custard pies of the American South."
 photo: /photos/burnt-coconut-lemon-pie.jpg
 added: "2026-06-05T22:18:59-04:00"
 prep: 10
 cook: 40
 inactive: 0
-difficulty: 1
+difficulty: Easy
 ---
 
 ## Ingredients

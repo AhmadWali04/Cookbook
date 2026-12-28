@@ -1,12 +1,13 @@
 ---
 title: "Smores Cookies"
 type: Dessert
+description: "Soft, buttery cookies loaded with gooey marshmallow, melted chocolate and crunchy graham cracker. They’re based on s’mores, the American campfire treat that became popular in the 1920s."
 photo: /photos/smores-cookies.jpg
 added: "2026-09-26T22:57:05-04:00"
 prep: 20
 cook: 25
 inactive: 5
-difficulty: 1
+difficulty: Easy
 ---
 
 ## Ingredients

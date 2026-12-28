@@ -29,12 +29,13 @@ This repo is public, so photos in it can be downloaded as they were uploaded, in
 ---
 title: "My dish"
 type: Dinner
+description: "What it tastes like and where it is from."
 photo: /photos/my-dish.jpg
 added: "2026-12-26T18:00:00-05:00"
 prep: 15
 cook: 30
 inactive: 0
-difficulty: 2
+difficulty: Easy
 ---
 
 ## Ingredients
@@ -54,7 +55,8 @@ difficulty: 2
 
 - `type` is one of Dessert, Dinner, Sauce, Breakfast, Sides or Meal Prep.
 - `photo` is optional. Without one, the card shows the ingredients. Use JPG, PNG or WebP (not HEIC).
-- `prep`, `cook` and `inactive` are minutes, and `difficulty` is 1 to 5 stars. All are optional.
+- `prep`, `cook` and `inactive` are minutes, and `difficulty` is Easy, Medium or Hard. All are optional.
+- `description` is optional and shows under the title.
 - The file name is the web address. Link to another recipe with `[Birria Tacos](../birria-tacos/)`.
 
 ## Macros

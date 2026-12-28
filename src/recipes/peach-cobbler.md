@@ -1,12 +1,13 @@
 ---
 title: "Peach Cobbler *"
 type: Dessert
+description: "Warm, juicy peaches with cinnamon and nutmeg under a soft, buttery golden topping. Cobbler is an American dessert that began with early British settlers, and the peach version is a favorite in the South."
 photo: /photos/peach-cobbler.jpg
 added: "2026-09-26T22:32:33-04:00"
 prep: 20
 cook: 45
 inactive: 10
-difficulty: 2
+difficulty: Easy
 ---
 
 ## Ingredients

@@ -13,7 +13,7 @@ const { recipe } = Astro.props as { recipe: Recipe };
 const parts = sections(recipe), photo = photoOf(recipe);
 const ing = parts.find(isIngredients), steps = parts.find(isSteps);
 const rest = parts.filter((p) => p !== ing && p !== steps && p.tokens.length);
-const { prep, cook, inactive, difficulty } = recipe.data;
+const { prep, cook, inactive, difficulty, description } = recipe.data;
 const times = prep == null && cook == null ? [] : [['Prep', prep ?? 0], ['Cook', cook ?? 0], ['Inactive', inactive ?? 0], ['Total', (prep ?? 0) + (cook ?? 0) + (inactive ?? 0)]] as const;
 const card = photo && (await getImage({ src: photo, width: Math.min(1200, photo.width), format: 'jpeg' }));
 
@@ -22,7 +22,7 @@ const m = (macros as Record<string, (typeof macros)['flan']>)[recipe.id];
 const iso = (minutes?: number | null) => (minutes ? `PT${minutes}M` : undefined);
 const details = parts.length > 0 && JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Recipe',
-  name: recipe.data.title, author: { '@type': 'Person', name: 'Ahmad' }, datePublished: recipe.data.added.toISOString(),
+  name: recipe.data.title, description: description ?? undefined, author: { '@type': 'Person', name: 'Ahmad' }, datePublished: recipe.data.added.toISOString(),
   image: card && Astro.site ? [new URL(card.src, Astro.site).href] : undefined,
   recipeCategory: recipe.data.type, prepTime: iso(prep), cookTime: iso(cook), totalTime: iso((prep ?? 0) + (cook ?? 0) + (inactive ?? 0)),
   recipeYield: m && [`${m.servings}`, `${m.servings} servings`],
@@ -35,15 +35,16 @@ const details = parts.length > 0 && JSON.stringify({
   },
 }).replaceAll('<', '\\u003c');
 ---
-<Base title={`${recipe.data.title} | Ahmad’s cookbook`} description={`${recipe.data.title}, from Ahmad’s cookbook.`} image={card?.src} reading>
+<Base title={`${recipe.data.title} | Ahmad’s cookbook`} description={description ?? `${recipe.data.title}, from Ahmad’s cookbook.`} image={card?.src} reading>
   {details && <script is:inline slot="head" type="application/ld+json" set:html={details} />}
   <article id="recipe" data-id={recipe.id}>
     <div class="top"><a class="btn" id="back" href={base}>Back to all recipes</a></div>
     <h1>{recipe.data.title}</h1>
     {(times.length > 0 || difficulty) && <dl class="facts">
       {times.map(([name, m]) => <div><dt>{name}</dt><dd>{m ? time(m) : 'None'}</dd></div>)}
-      {difficulty && <div><dt>Difficulty</dt><dd class="stars" role="img" aria-label={`${difficulty} out of 5 stars`}>{'★'.repeat(difficulty)}<span>{'★'.repeat(5 - difficulty)}</span></dd></div>}
+      {difficulty && <div><dt>Difficulty</dt><dd>{difficulty}</dd></div>}
     </dl>}
+    {description && <p class="about-dish">{description}</p>}
     {!parts.length && !photo && <p class="bare">This one isn’t written up yet.</p>}
     <div class="cols">
       <div>

@@ -1,12 +1,13 @@
 ---
 title: "Strawberry Cheesecake Danishes"
 type: Dessert
+description: "Flaky, buttery pastry with a sweet, tangy cream cheese filling and juicy baked strawberries. Danishes are named after Denmark, but it was Austrian bakers who brought the style there in the 1800s."
 photo: /photos/strawberry-cheesecake-danishes.jpg
 added: "2026-09-26T22:36:49-04:00"
 prep: 20
 cook: 20
 inactive: 0
-difficulty: 2
+difficulty: Easy
 ---
 
 ## Ingredients

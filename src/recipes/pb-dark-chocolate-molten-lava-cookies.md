@@ -1,12 +1,13 @@
 ---
 title: "PB & Dark Chocolate Molten Lava Cookies"
 type: Dessert
+description: "Thick, chewy cookies with browned butter, big chunks of dark chocolate and a gooey center of Nutella or peanut butter. They’re a stuffed take on the chocolate chip cookie, which was invented in Massachusetts, USA in the 1930s."
 photo: /photos/pb-dark-chocolate-molten-lava-cookies.jpg
 added: "2026-06-05T22:08:27-04:00"
 prep: 25
 cook: 15
 inactive: 90
-difficulty: 2
+difficulty: Easy
 ---
 
 ## Ingredients

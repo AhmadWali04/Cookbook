@@ -1,12 +1,13 @@
 ---
 title: "Strawberry Crepe Roll Cake"
 type: Dessert
+description: "Soft, thin crepes rolled around whipped cream, strawberry jam and fresh strawberries, so it’s light, fruity and not too sweet. Crepes come from Brittany in France, and rolled crepe cakes like this are popular in China, where they’re called towel cakes."
 photo: /photos/strawberry-crepe-roll-cake.jpg
 added: "2026-09-26T23:03:41-04:00"
 prep: 25
 cook: 25
 inactive: 50
-difficulty: 3
+difficulty: Medium
 ---
 
 ## Ingredients

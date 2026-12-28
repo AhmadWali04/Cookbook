@@ -1,12 +1,13 @@
 ---
 title: "Pumpkin Spice Carrot Cake"
 type: Dessert
+description: "Moist, warmly spiced cake with pineapple and coconut, layered with cream cheese frosting, candied pecans and butterscotch. Carrot cake grew out of old European carrot puddings, and the cream cheese frosting is an American addition."
 photo: /photos/pumpkin-spice-carrot-cake.jpg
 added: "2026-06-05T22:17:08-04:00"
 prep: 60
 cook: 75
 inactive: 90
-difficulty: 4
+difficulty: Hard
 ---
 
 ## Ingredients

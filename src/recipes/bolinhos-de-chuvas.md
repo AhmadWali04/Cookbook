@@ -1,12 +1,13 @@
 ---
 title: "Bolinhos de Chuvas"
 type: Dessert
+description: "Soft, fluffy little doughnuts with a crisp outside, rolled in cinnamon sugar while they’re still hot. They come from Brazil, and the name means “little rain cakes” because they’re a classic snack for rainy afternoons."
 photo: /photos/bolinhos-de-chuvas.jpg
 added: "2026-09-26T22:57:30-04:00"
 prep: 10
 cook: 20
 inactive: 0
-difficulty: 2
+difficulty: Easy
 ---
 
 ## Ingredients

@@ -1,12 +1,13 @@
 ---
 title: "Sticky Coffee Bannana-Date Cake"
 type: Dessert
+description: "Soft, sticky cake with a deep caramel flavor from the dates and banana, covered in a warm coffee toffee sauce. It’s a twist on sticky toffee pudding, a British classic best known from England’s Lake District."
 photo: /photos/sticky-coffee-bannana-date-cake.jpg
 added: "2026-09-26T22:36:04-04:00"
 prep: 20
 cook: 35
 inactive: 15
-difficulty: 2
+difficulty: Easy
 ---
 
 ## Ingredients

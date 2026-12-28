@@ -1,12 +1,13 @@
 ---
 title: "Lava cake"
 type: Dessert
+description: "A soft chocolate cake with a warm, molten center that tastes like rich dark chocolate. Its origin is debated: French chef Michel Bras made a version in 1981, and Jean-Georges Vongerichten made it famous in New York a few years later."
 photo: /photos/lava-cake.jpg
 added: "2026-06-05T22:31:27-04:00"
 prep: 15
 cook: 10
 inactive: 0
-difficulty: 1
+difficulty: Easy
 ---
 
 ## Ingredients
